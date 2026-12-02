@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparación para el segundo parcial de medicina UMSA</title>
+<style>
+  :root{
+    --texto:#4a4a5a;
+    --borde:#b9b4d6;
+    --rosa:#fdd9e2; --menta:#d4f1e4; --celeste:#d3e8fb; --lila:#e5dcf7; --durazno:#fde5cf; --limon:#f6f3c8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;text-align:center;background:#fff;color:var(--texto);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;padding:10px 0 4px}
+  header .sub{display:inline-block;background:var(--lila);border:2px dashed var(--borde);border-radius:999px;padding:4px 16px;font-size:.9rem}
+  h1{font-size:clamp(1.5rem,5vw,2.4rem);margin:12px 0 4px;color:#5b5486}
+  h2{color:#5b5486;margin:0 0 8px}
+  .caja{border:2px dashed var(--borde);border-radius:18px;padding:18px;background:#fff}
+  .gate{max-width:460px;margin:24px auto 0;background:var(--celeste);border-color:#9fc4e8}
+  .gate input{display:block;width:100%;font:inherit;text-align:center;padding:11px 14px;margin:10px 0;border:2px dashed var(--borde);border-radius:14px;background:#fff;color:var(--texto)}
+  .gate input:focus{outline:none;border-style:solid;border-color:#7aa7d6}
+  .gate .error{color:#c0486a;min-height:1.4em;margin:0;font-size:.92rem}
+  .sobre-wrap{perspective:1100px;margin:110px auto 26px;width:min(350px,88vw)}
+  .sobre{position:relative;width:100%;height:min(236px,60vw);cursor:pointer;transition:transform .25s;-webkit-tap-highlight-color:transparent}
+  .sobre:hover:not(.abierto){transform:translateY(-4px) rotate(-.6deg)}
+  .s-fondo{position:absolute;inset:0;background:linear-gradient(160deg,#f3c4d3,#eab3c6);border-radius:6px;box-shadow:0 14px 26px rgba(120,80,100,.28),0 2px 4px rgba(120,80,100,.25)}
+  .s-papel{position:absolute;left:6%;right:6%;top:7%;bottom:5%;background:#fffdf8;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.2);z-index:2;transition:transform .8s ease .55s;
+    background-image:repeating-linear-gradient(to bottom,transparent 0 17px,#e6dfd2 17px 18px);background-position:0 26px}
+  .sobre.abierto .s-papel{transform:translateY(-52%)}
+  .s-frente{position:absolute;inset:0;z-index:3;filter:drop-shadow(0 -1px 1px rgba(120,80,100,.18))}
+  .s-frente i{position:absolute;inset:0;display:block;border-radius:6px}
+  .s-izq{background:linear-gradient(90deg,#f6cbd8,#f9d6e0);clip-path:polygon(0 0,51% 56%,0 100%)}
+  .s-der{background:linear-gradient(270deg,#f6cbd8,#f9d6e0);clip-path:polygon(100% 0,49% 56%,100% 100%)}
+  .s-bajo{background:linear-gradient(180deg,#f8d2de,#f2bfd0);clip-path:polygon(0 100%,50% 52%,100% 100%)}
+  .s-solapa{position:absolute;top:0;left:0;width:100%;height:60%;background:linear-gradient(180deg,#f0b6c9,#f7c9d8);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .75s ease,background .3s .35s;z-index:4;filter:drop-shadow(0 3px 2px rgba(120,80,100,.3))}
+  .sobre.abierto .s-solapa{transform:rotateX(180deg);z-index:1;background:#e7a9be;transition:transform .75s ease,z-index 0s .35s,background .3s .35s}
+  .s-sello{position:absolute;left:50%;top:60%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:6;display:flex;align-items:center;justify-content:center;color:#fbe3ea;font-family:Georgia,serif;font-size:1.25rem;font-weight:700;
+    background:radial-gradient(circle at 35% 30%,#e0708a,#bd4663 70%);box-shadow:0 3px 5px rgba(90,30,50,.4),inset 0 0 0 3px rgba(255,255,255,.15);transition:opacity .3s}
+  .sobre.abierto .s-sello{opacity:0}
+  .s-sello-anillo{position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.45);border-radius:50%}
+  .s-sello span{position:relative}
+  .s-sello.no{display:none}
+  .s-estampilla{position:absolute;top:9%;right:6%;width:13%;aspect-ratio:3/4;z-index:5;background:#fff6e0;border:2px dashed #d7a3b5;box-shadow:0 1px 2px rgba(0,0,0,.12);transition:opacity .3s}
+  .s-estampilla::after{content:"";position:absolute;inset:22%;background:#cfe6f7;border-radius:2px}
+  .sobre.abierto .s-estampilla{opacity:0}
+  .nom{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);z-index:5;max-width:84%;text-align:center;line-height:1.15;font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-style:italic;font-size:clamp(1.15rem,5.4vw,1.7rem);color:#5d3f55;word-break:break-word}
+  .carta{max-width:660px;margin:18px auto 0;background:#fffdf6;border-color:#e0c9a6;padding:26px 22px;line-height:1.75;animation:aparece .7s ease}
+  .carta p{margin:0 0 14px}
+  .carta .saludo{font-family:"Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-style:italic;font-size:1.35rem;color:#6b4a63}
+  .carta .cierre{margin-top:20px;font-weight:600}
+  @keyframes aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .cambiar{background:none;border:none;text-decoration:underline;font-size:.88rem;opacity:.75;margin-top:6px}
+  .uni{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(34px,10vw,96px);margin:16px 0 8px;align-items:start}
+  .uni .col{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+  .uni svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+  .it{border:2px dashed var(--borde);border-radius:12px;padding:10px 10px;background:#fff;font-size:.93rem;line-height:1.35;text-align:center;width:100%}
+  .it.izq{font-weight:700;background:var(--celeste)}
+  .it:hover{box-shadow:0 3px 8px rgba(120,110,160,.2)}
+  .it.sel{border-style:solid;border-color:#7aa7d6;background:#e2effc;box-shadow:0 0 0 3px #cfe3f8}
+  .it.ok{background:#d4f1e4 !important;border-color:#7cc8a2 !important;border-style:solid !important}
+  .it.mal{background:#fdd9e2 !important;border-color:#e58aa3 !important;border-style:solid !important}
+  @media (max-width:520px){.it{font-size:.8rem;padding:8px 5px}}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .tema{border:2px dashed var(--borde);border-radius:18px;padding:18px 14px;text-align:center;transition:transform .15s,box-shadow .15s}
+  .tema:hover,.tema:focus-visible{transform:translateY(-3px);box-shadow:0 6px 14px rgba(120,110,160,.18);outline:none}
+  .tema small{display:block;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+  .tema strong{font-size:1.15rem}
+  .c0{background:var(--rosa)}.c1{background:var(--menta)}.c2{background:var(--celeste)}
+  .c3{background:var(--lila)}.c4{background:var(--durazno)}.c5{background:var(--limon)}
+  .volver{background:#fff;border:2px dashed var(--borde);border-radius:999px;padding:6px 16px;margin-bottom:14px}
+  .volver:hover{background:var(--lila)}
+  .opciones{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:14px}
+  .accion{border:2px dashed var(--borde);border-radius:18px;padding:22px 16px;text-align:center}
+  .accion:hover{box-shadow:0 6px 14px rgba(120,110,160,.18)}
+  .accion strong{display:block;font-size:1.1rem;margin-bottom:4px}
+  .pronto{opacity:.6;cursor:not-allowed}
+  .etiqueta{display:inline-block;background:#fff;border:1.5px dashed var(--borde);border-radius:999px;padding:1px 10px;font-size:.78rem;margin-top:6px}
+  .barra{height:10px;background:#f1eef9;border-radius:999px;overflow:hidden;margin:8px 0 16px;border:1px dashed var(--borde)}
+  .barra div{height:100%;background:var(--menta);width:0;transition:width .3s}
+  .meta{display:flex;justify-content:center;gap:24px;font-size:.9rem;flex-wrap:wrap;gap:6px}
+  .pregunta{font-size:1.15rem;font-weight:600;margin:6px 0 14px}
+  .op{display:block;width:100%;text-align:center;border:2px dashed var(--borde);border-radius:14px;padding:11px 14px;margin-bottom:10px;background:#fff}
+  .op:hover:not([disabled]){background:var(--celeste)}
+  .op b{display:inline-block;width:1.6em}
+  .op.ok{background:var(--menta);border-style:solid;border-color:#7cc8a2}
+  .op.mal{background:var(--rosa);border-style:solid;border-color:#e58aa3}
+  .op[disabled]{cursor:default}
+  .btn{background:var(--lila);border:2px dashed var(--borde);border-radius:999px;padding:9px 22px;font-weight:600}
+  .btn:hover{background:var(--celeste)}
+  .btn.verde{background:var(--menta)}
+  .btn.sec{background:#fff}
+  .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+  .retro{margin-top:6px;font-weight:600;min-height:1.5em}
+  .nota{font-size:.95rem}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;justify-content:center}
+  .chip{border:2px dashed var(--borde);border-radius:999px;padding:8px 18px;background:#fff}
+  .chip.sel{background:var(--rosa);border-style:solid}
+  .puntaje{font-size:3rem;font-weight:800;color:#5b5486;margin:0}
+  .rev{border:2px dashed var(--borde);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .rev .tu{color:#c0486a}.rev .corr{color:#2f8f62}
+  footer{margin-top:40px;padding-top:12px;text-align:center;font-size:.72rem;line-height:1.5;color:#9a97a8}
+  footer p{margin:0}
+  footer a{color:inherit;text-decoration:none}
+  .oculto{display:none}
+  @media (max-width:520px){.caja{padding:14px}.fila .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="sub">Lenguaje · Medicina · UMSA</span>
+    <h1>Preparación para el segundo parcial de medicina UMSA</h1>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <p>Elaborado por Kate L. Fernández Saavedra</p>
+    <p>Informática y docente de lenguaje · Cel. <a href="tel:77580155">77580155</a></p>
+  </footer>
+</div>
+
+<script>
+const TEMAS = [
+  {n:7,  t:"El párrafo"},
+  {n:8,  t:"El texto"},
+  {n:9,  t:"Lectura comprensiva"},
+  {n:10, t:"Técnicas de lectura comprensiva"},
+  {n:11, t:"Vicios de dicción"},
+  {n:12, t:"Referencias bibliográficas"}
+];
+
+/* Formato: [pregunta, [opciones a..e], índice de la correcta (0=a ... 4=e)] */
+const BANCO = {
+7: [
+[`El término párrafo proviene del latín:`,[`paragrafus`,`paráfrasis`,`paágrafo`,`parágonos`,`pagráfeo`],2],
+[`El párrafo es cada una de las divisiones de un escrito, señalada por:`,[`sangría inicial y punto seguido final`,`letra mayúscula inicial y punto y aparte final`,`título inicial y punto y aparte final`,`letra minúscula inicial y punto final`,`letra mayúscula inicial y punto seguido`],1],
+[`El párrafo es la unidad conceptual:`,[`mínima de sentido completo`,`máxima de sentido parcial`,`mínima de sentido parcial`,`media de sentido completo`,`media de sentido parcial`],3],
+[`El párrafo se ubica en la posición intermedia entre:`,[`el enunciado y el texto`,`la palabra y la oración`,`el capítulo y el libro`,`la frase y la palabra`,`el título y el texto`],0],
+[`Un párrafo normal debe estar constituido por:`,[`1 a 2 oraciones`,`6 a 8 oraciones`,`2 a 4 oraciones`,`5 a 7 oraciones`,`3 a 5 oraciones`],4],
+[`Los párrafos de 1 o 2 oraciones dan lugar a párrafos:`,[`extensos`,`compactos`,`fragmentados`,`ordinarios`,`normales`],2],
+[`El uso continuo de párrafos de 6 o más oraciones:`,[`facilita la lectura`,`dificulta la lectura`,`mejora la claridad`,`reduce el cansancio`,`evita la confusión`],1],
+[`Se recomienda que un párrafo no exceda las:`,[`100 palabras`,`150 palabras`,`250 palabras`,`200 palabras`,`300 palabras`],3],
+[`El párrafo está constituido por dos estructuras:`,[`formal y semántica`,`formal y sintáctica`,`lógica y semántica`,`interna y externa`,`cohesiva y coherente`],0],
+[`La estructura formal está integrada por oraciones unidas entre sí por:`,[`ideas centrales y subordinadas`,`conectores de causa y tildes`,`figuras literarias y epítetos`,`elementos cohesivos y puntuación`,`signos de entonación y énfasis`],3],
+[`Como microtexto, el párrafo tiene una pequeña:`,[`introducción, nudo y conclusión`,`planteamiento, nudo y cierre`,`introducción, desarrollo y conclusión`,`presentación, cuerpo y epílogo`,`inicio, argumento y desenlace`],2],
+[`La estructura semántica está constituida por:`,[`una introducción y un cierre`,`una idea central e ideas secundarias`,`signos y elementos cohesivos`,`varias ideas centrales iguales`,`un conector y una oración final`],1],
+[`La oración principal, llamada también idea central o temática, se expresa por una oración:`,[`copulativa`,`subordinada`,`complementaria`,`introductoria`,`directriz`],4],
+[`La oración principal puede estar ubicada:`,[`al principio, al medio o al final`,`solo al inicio o al final`,`únicamente en la parte central`,`solo en la primera oración`,`en cada oración por igual`],0],
+[`La oración principal es el ___ de las oraciones secundarias:`,[`ejemplo`,`contraste`,`resumen`,`comentario`,`complemento`],2],
+[`Por sí sola, la oración principal:`,[`requiere oraciones de apoyo`,`carece de un sentido propio`,`depende de las secundarias`,`repite la idea anterior`,`expresa el pensamiento del autor`],4],
+[`La oración principal tiene la capacidad de:`,[`separar las oraciones`,`articular las oraciones`,`repetir las oraciones`,`oponerse a las oraciones`,`omitir las oraciones`],1],
+[`Respecto a su autonomía, la oración principal:`,[`depende de la oración introductoria`,`depende de las oraciones secundarias`,`depende de un conector`,`posee autonomía propia`,`carece de autonomía`],3],
+[`Las oraciones secundarias:`,[`resumen la idea central`,`expresan el pensamiento del autor`,`amplían o comentan la principal`,`poseen autonomía propia`,`articulan la idea central`],2],
+[`Frente a la oración principal, las oraciones secundarias tienen:`,[`menor importancia`,`mayor importancia`,`igual importancia`,`total autonomía`,`plena independencia`],0],
+[`Las oraciones secundarias cumplen la función de:`,[`resumir la idea del párrafo`,`reemplazar a la idea central`,`contradecir la idea del autor`,`iniciar otro tema distinto`,`ampliar, ejemplificar o demostrar`],4],
+[`Las oraciones secundarias carecen de autonomía propia, pues:`,[`resumen la principal`,`dependen de la principal`,`son más importantes`,`expresan el pensamiento`,`no tienen relación`],1],
+[`Las oraciones secundarias se caracterizan por:`,[`ser independientes del tema`,`resumir la idea central`,`contradecir al autor`,`articularse con la principal`,`iniciar siempre el párrafo`],3],
+[`Las formas de desarrollar las oraciones secundarias son:`,[`cuatro`,`seis`,`cinco`,`tres`,`siete`],1],
+[`La oración secundaria ubicada al comienzo del párrafo, que presenta el tema de manera muy general, es la:`,[`repetitiva`,`opositiva`,`comparativa`,`justificativa`,`introductoria`],4],
+[`La oración secundaria que reproduce el contenido de la oración principal se denomina:`,[`introductoria`,`ejemplificativa`,`repetitiva`,`comparativa`,`opositiva`],2],
+[`La oración secundaria que plantea una idea opuesta a la principal es la:`,[`repetitiva`,`justificativa`,`comparativa`,`opositiva`,`ejemplificativa`],3],
+[`La oración secundaria que apoya a la principal mediante el ejemplo es la:`,[`ejemplificativa`,`introductoria`,`repetitiva`,`opositiva`,`comparativa`],0],
+[`La oración secundaria que va de lo más conocido a lo menos conocido es la:`,[`justificativa`,`introductoria`,`comparativa`,`repetitiva`,`ejemplificativa`],2],
+[`La oración justificativa es aquella que:`,[`introduce el tema de manera muy general`,`fundamenta lo que dice la oración principal`,`reproduce el contenido de la oración principal`,`plantea una idea opuesta a la oración principal`,`apoya a la oración principal mediante el ejemplo`],1],
+[`El párrafo se caracteriza por:`,[`coherencia y claridad`,`brevedad y unidad`,`objetividad y adecuación`,`unidad y coherencia`,`adecuación y unidad`],3],
+[`La unidad determina si el párrafo está:`,[`bien o mal redactado`,`bien o mal puntuado`,`corto o extenso`,`claro o confuso`,`abierto o cerrado`],0],
+[`Hay unidad si la oración principal se relaciona con las secundarias, actuando como:`,[`separador`,`aglutinante`,`contrapeso`,`introductor`,`disolvente`],1],
+[`Un párrafo que contiene más de una idea central es:`,[`coherente`,`admirable`,`criticable`,`cohesivo`,`ordenado`],2],
+[`La coherencia está íntimamente relacionada con:`,[`la ortografía`,`la extensión`,`la oposición`,`la sangría`,`la unidad`],4],
+[`La coherencia es la relación lógica interna entre:`,[`los párrafos de un libro`,`las palabras de una frase`,`los signos de puntuación`,`los enunciados u oraciones`,`los títulos y subtítulos`],3],
+[`La coherencia es importante porque el enlace lógico de las ideas:`,[`facilita la interpretación del pensamiento`,`reduce la extensión del párrafo`,`elimina la necesidad de conectores`,`evita los signos de puntuación`,`sustituye a la unidad del párrafo`],0],
+[`Para lograr la coherencia, además de los signos de puntuación, se usan:`,[`oraciones repetitivas`,`ideas centrales múltiples`,`conectores o enlaces`,`sangrías francesas`,`párrafos fragmentados`],2],
+[`Los conectores permiten el desarrollo de ideas:`,[`solo entre párrafos distintos`,`entre párrafos, oraciones y frases`,`solo entre palabras sueltas`,`únicamente entre capítulos`,`solo entre oraciones aisladas`],1],
+[`La función de los conectores es:`,[`separar y aislar`,`resumir y repetir`,`contrastar y excluir`,`ampliar y extender`,`organizar y entrelazar`],4],
+[`Los conectores son básicamente:`,[`conjunciones o locuciones`,`preposiciones o adverbios`,`sustantivos o adjetivos`,`verbos o pronombres`,`interjecciones o artículos`],0],
+[`Los conectores enlazan elementos de un mismo nivel, por lo que son:`,[`subordinantes`,`adversativos`,`coordinantes`,`disyuntivos`,`copulativos`],2],
+[`Según la clasificación del texto, los tipos de conectores son:`,[`cinco`,`seis`,`siete`,`ocho`,`nueve`],2],
+[`El "conector de avance" indica que:`,[`las ideas siguen una misma dirección`,`existe énfasis o significado especial`,`se reitera una idea ya expresada`,`se presentan casos concretos como ejemplos`,`cambia la dirección de las ideas`],0],
+[`El conector "en efecto" indica:`,[`una misma dirección`,`una conclusión`,`causa y efecto`,`énfasis o significado especial`,`casos concretos`],3],
+[`El conector que reitera una idea es el de:`,[`ejemplificación`,`repetición o reformulación`,`conclusión`,`retroceso o de oposición`,`causa y efecto`],1],
+[`Los conectores que indican casos concretos o situaciones como ejemplos son los de:`,[`avance`,`énfasis`,`conclusión`,`oposición`,`ejemplificación`],4],
+[`El conector "por consiguiente" es un conector de:`,[`avance`,`conclusión`,`énfasis`,`ejemplificación`,`oposición`],1],
+[`El conector que indica un cambio en la dirección de las ideas es el de:`,[`avance`,`énfasis`,`conclusión`,`retroceso o de oposición`,`repetición`],3],
+[`El conector "puesto que" establece una relación de:`,[`avance`,`oposición`,`causa y efecto`,`conclusión`,`énfasis`],2],
+[`Los párrafos se clasifican en funcionales, informativos y, según su:`,[`extensión`,`composición`,`estructura`,`coherencia`,`contenido`],1],
+[`Los párrafos funcionales no llevan idea temática, pero:`,[`coadyuvan a su desarrollo`,`la reemplazan en el texto`,`la contradicen siempre`,`expresan la tesis`,`sustituyen a la principal`],0],
+[`Los párrafos de introducción cumplen la función de:`,[`pasar de un tema a otro`,`dejar un buen recuerdo`,`iniciar el desarrollo de un tema`,`unificar varios párrafos`,`dar un final lógico`],2],
+[`Las introducciones pueden ser de resumen o para:`,[`captar la atención`,`anunciar conclusiones`,`cerrar el texto`,`enlazar los párrafos`,`repetir la idea`],0],
+[`El párrafo que relaciona las diferentes ideas con las que vienen después es el de:`,[`prospección`,`conclusión`,`encabezamiento`,`enlace`,`introducción`],3],
+[`El párrafo de enlace sirve de ___ entre unas ideas y otras:`,[`límite`,`nexo o puente`,`barrera`,`final`,`inicio`],1],
+[`Una función del párrafo de transición es unificar un conjunto de párrafos:`,[`aislados`,`opuestos`,`relacionados`,`repetidos`,`breves`],2],
+[`El párrafo de transición también puede resumir ideas expuestas y:`,[`cerrar el texto`,`repetir la idea`,`pasar a otro conjunto`,`anular lo dicho`,`iniciar el tema`],2],
+[`Una función del párrafo de transición es dar:`,[`una idea precisa de lo siguiente`,`un final lógico al texto`,`un sentido de plenitud`,`un resumen de lo leído`,`un inicio general al tema`],0],
+[`Los párrafos prospectivos:`,[`unen la información ya presentada`,`anuncian nueva información`,`dan al texto un final lógico`,`parten de una generalización`,`presentan la idea principal al final`],1],
+[`Los párrafos retrospectivos:`,[`anuncian nueva información`,`unen la información ya presentada`,`cierran el texto`,`captan la atención`,`inician el tema`],1],
+[`El párrafo de conclusión redondea la composición para terminarla y da al texto un:`,[`final lógico`,`inicio general`,`contraste`,`ejemplo`,`tema nuevo`],0],
+[`La función particular del párrafo de conclusión es:`,[`pasar de un tema a otro`,`captar la atención`,`dejar buen recuerdo y plenitud`,`anunciar información`,`presentar casos específicos`],2],
+[`El párrafo de conclusión puede tomar la forma de:`,[`una narración cronológica`,`una oposición al tema`,`un anuncio de ideas`,`una enumeración causal`,`un resumen de los detalles`],4],
+[`Un párrafo de conclusión puede hacer notar los:`,[`límites del trabajo escrito`,`autores del tema`,`errores de ortografía`,`párrafos iniciales`,`ejemplos usados`],0],
+[`Los tipos de conclusión son de resumen, de propósito, con efecto e:`,[`enfática`,`retrospectiva`,`cronológica`,`interrogante`,`introductoria`],3],
+[`Los párrafos informativos desarrollan el contenido a través de:`,[`ejemplos y argumentos`,`conectores y enlaces`,`resúmenes y títulos`,`preguntas y respuestas`,`sangrías y márgenes`],0],
+[`Los párrafos informativos se clasifican desde el punto de vista lógico y:`,[`funcional`,`estructural`,`semántico`,`formal`,`propositivo`],4],
+[`El párrafo cuya idea principal se ubica al inicio y que parte de una generalización es el:`,[`inductivo`,`deductivo`,`cronológico`,`retrospectivo`,`expositivo`],1],
+[`El párrafo que se inicia con ideas secundarias y cuya idea principal está al final es el:`,[`deductivo`,`cronológico`,`prospectivo`,`inductivo`,`descriptivo`],3],
+[`El párrafo que relata la sucesión temporal de un evento se denomina:`,[`deductivo`,`inductivo`,`cronológico`,`retrospectivo`,`prospectivo`],2],
+[`El párrafo que indica semejanzas y diferencias entre dos o más objetos es el de:`,[`comparación y contraste`,`enumeración`,`causa/efecto`,`secuencia`,`enunciado/solución`],0],
+[`El párrafo que presenta una situación seguida por las razones que la causaron es el de:`,[`enumeración`,`secuencia`,`comparación`,`enunciado/solución`,`causa/efecto`],4],
+[`El párrafo de causa/efecto es frecuente en textos:`,[`narrativos`,`argumentativos`,`descriptivos`,`poéticos`,`instructivos`],1],
+[`El párrafo que presenta un listado de informaciones relacionadas es el de:`,[`causa/efecto`,`secuencia`,`enumeración`,`comparación`,`enunciado/solución`],2],
+[`El párrafo de enumeración consta de una lista de propiedades y de una:`,[`frase organizadora`,`idea secundaria`,`oración repetitiva`,`tesis central`,`conclusión final`],0],
+[`La frase organizadora puede aparecer:`,[`solo antes de la lista`,`solo después de la lista`,`únicamente en el centro`,`antes o después de la lista`,`dentro de cada elemento`],3],
+[`La frase organizadora que dice cuántos elementos siguen o preceden es la frase:`,[`síntesis`,`recuento`,`encuadramiento`,`secuencia`,`solución`],1],
+[`La frase organizadora que anticipa los contenidos de la lista es la frase:`,[`recuento`,`encuadramiento`,`secuencia`,`solución`,`síntesis`],4],
+[`La frase organizadora que no da un número ni revisa cada elemento es la frase:`,[`recuento`,`síntesis`,`encuadramiento`,`secuencia`,`solución`],2],
+[`El párrafo que presenta los elementos por separado y ordenados según un criterio explícito se denomina:`,[`de secuencia`,`de enunciado`,`de enumeración`,`de causa/efecto`,`de comparación y contraste`],0],
+[`El párrafo de secuencia es un caso particular del párrafo de:`,[`causa/efecto`,`enumeración`,`comparación`,`enunciado`,`deductivo`],1],
+[`El párrafo de secuencia es frecuente en textos científicos y en:`,[`poemas líricos`,`crónicas sociales`,`instrucciones operativas`,`cuentos infantiles`,`discursos políticos`],2],
+[`El párrafo que plantea y luego resuelve un problema es el de:`,[`secuencia`,`enumeración`,`causa/efecto`,`enunciado/solución`,`comparación`],3],
+[`El párrafo de enunciado/solución tiene dos partes:`,[`problema y solución`,`tesis y ejemplo`,`causa y consecuencia`,`idea y resumen`,`inicio y cierre`],0],
+[`El párrafo de enunciado/solución se usa en textos:`,[`poéticos y narrativos`,`periodísticos y legales`,`descriptivos y científicos`,`publicitarios y humorísticos`,`epistolares y teatrales`],2],
+[`El párrafo que expresa una idea, un problema o un fenómeno es el:`,[`narrativo`,`descriptivo`,`expositivo`,`cronológico`,`deductivo`],2],
+[`El párrafo que reafirma una tesis mediante ejemplos o argumentaciones es el:`,[`argumentativo`,`descriptivo`,`expositivo`,`narrativo`,`deductivo`],0],
+[`En el párrafo argumentativo, la tesis suele aparecer:`,[`solo en el centro`,`únicamente al inicio`,`solo en la conclusión`,`en todas las oraciones`,`al principio o al final`],4],
+[`El párrafo que busca crear una "imagen" en el lector es el:`,[`expositivo`,`narrativo`,`argumentativo`,`descriptivo`,`cronológico`],3],
+[`El párrafo que cuenta o relata un suceso o acontecimiento es el:`,[`descriptivo`,`narrativo`,`expositivo`,`argumentativo`,`deductivo`],1],
+[`En el párrafo narrativo, el escritor puede estar:`,[`solo fuera del suceso`,`solo dentro del suceso`,`dentro o fuera del suceso`,`ausente del texto`,`únicamente como narrador`],2],
+[`Desde el punto de vista de la composición, el párrafo más utilizado en cualquier tipo de texto es el:`,[`párrafo español`,`párrafo moderno`,`párrafo ordinario`,`párrafo francés`,`párrafo alemán`],2],
+[`En el párrafo normal u ordinario, la primera línea lleva:`,[`letra capital`,`sangría`,`centrado`,`viñeta`,`doble espacio`],1],
+[`El párrafo con todas las líneas completas, sin sangría y con justificación en ambos márgenes es el:`,[`alemán`,`español`,`francés`,`asimétrico`,`en bloque`],4],
+[`El párrafo sin sangría, con todas las líneas completas excepto la última (más corta), es el:`,[`alemán`,`en bloque`,`francés`,`español`,`asimétrico`],0],
+[`El párrafo con todas las líneas completas, menos la última que va centrada, es el:`,[`alemán`,`en bloque`,`español`,`francés`,`asimétrico`],2],
+[`El párrafo con la primera línea completa y las restantes con sangría es el:`,[`alemán`,`español`,`en bloque`,`francés`,`asimétrico`],3],
+[`El párrafo con líneas dispuestas de forma arbitraria, con distintas longitudes y sangrías, es el:`,[`alemán`,`asimétrico`,`español`,`francés`,`en bloque`],1]
+],
+8: [
+[`Desde la lingüística, el texto es la unidad lingüística:`,[`gramatical elemental`,`fonética fundamental`,`comunicativa fundamental`,`semántica mínima`,`comunicativa mínima`],2],
+[`El texto se caracteriza por su cierre semántico y comunicativo y por su coherencia:`,[`externa y funcional`,`lógica y gramatical`,`formal y estructural`,`interna y pragmática`,`profunda y superficial`],4],
+[`La coherencia del texto se debe a la intención comunicativa de:`,[`el receptor de interpretarlo con rapidez`,`el editor de corregir todo su contenido`,`el hablante de crear un texto íntegro`,`el lector de comentar lo que recibe`,`el oyente de repetir el mensaje oído`],2],
+[`El texto se estructura mediante dos conjuntos de reglas: las del nivel textual y las:`,[`de la norma ortográfica`,`del nivel pragmático social`,`de la situación comunicativa`,`del sistema de la lengua`,`del nivel gramatical simple`],3],
+[`Para Lotman (1979), el texto es:`,[`el conjunto ordenado de varias oraciones breves`,`cualquier comunicación en un sistema de signos`,`un mensaje destinado a convencer a otras personas`,`la expresión escrita de ideas y sentimientos`,`la unidad máxima de toda actividad verbal humana`],1],
+[`Las propiedades más reconocidas en la estructuración de un texto se dan a nivel:`,[`fónico y léxico`,`sintáctico y fonético`,`extratextual y textual`,`formal e informal`,`semántico y pragmático`],2],
+[`La adecuación es la propiedad según la cual el texto se adapta a:`,[`la extensión que exige el tema tratado`,`las reglas de ortografía más vigentes`,`la estructura interna de los párrafos`,`la situación comunicativa y al contexto`,`la intención particular del lector final`],3],
+[`La adecuación responde a la pregunta:`,[`¿Qué relación existe entre esas ideas?`,`¿Cuál es el contenido global del texto?`,`¿De qué ideas trata el texto en general?`,`¿A quién se dirige y en qué situación?`,`¿A qué tipo de texto pertenece el escrito?`],3],
+[`Entre los factores de la adecuación se encuentran el emisor, el receptor y:`,[`el canal de difusión del texto`,`la relación que existe entre ambos`,`la cantidad de páginas escritas`,`el número de lectores previstos`,`el tipo de papel que se utiliza`],1],
+[`El factor de adecuación que exige adaptar el lenguaje a un resumen de clases o a un informe es:`,[`la intención de quien escribe`,`el tema que se desarrolla`,`el emisor y su situación`,`el tipo de texto y de escrito`,`el receptor y su público`],3],
+[`El factor de adecuación que influye en el tono y el registro de las ideas es:`,[`la intención`,`el tema`,`el receptor`,`el emisor`,`el tipo de escrito`],0],
+[`El factor de adecuación que condiciona el escrito y exige cuidado con la ironía y el humor es:`,[`la intención`,`el emisor`,`el tipo de escrito`,`el receptor`,`el tema`],4],
+[`En general, la adecuación exige economizar información y dar solo aquella que:`,[`el emisor considera más extensa`,`el receptor se supone que desconoce`,`el tema obliga a repetir siempre`,`el contexto permite escribir libremente`,`el autor conoce mejor que nadie`],1],
+[`La adecuación del texto debe considerar:`,[`El tema`,`La familiaridad con el tema`,`El tipo de información recolectada`,`El canal por el cual será difundido`,`Las fuentes de información`],0],
+[`La coherencia proporciona la información de manera explícita y ordenada a través de un:`,[`estilo literario muy cuidado`,`razonamiento lógico y claro`,`registro coloquial constante`,`tono emotivo y sostenido`,`orden alfabético estricto`],1],
+[`La coherencia se caracteriza por:`,[`El sentido de pertenencia del autor`,`Adecuar el tema al contexto`,`Presentar la información ordenada y explícita`,`Poner de manifiesto la contradicción de las ideas`,`El tipo de lenguaje a ser utilizado`],2],
+[`En un texto, al igual que en el enunciado y en el párrafo, debe existir una relación lógica con respecto a:`,[`el tema tratado`,`el autor del texto`,`el lector final`,`el título elegido`,`el formato usado`],0],
+[`Lo que da sentido y coherencia al texto es la unidad y:`,[`la extensión total del escrito`,`la intención de quien lo escribe`,`la puntuación que se emplea`,`la rima de todos sus versos`,`la repetición de las palabras`],1],
+[`La unidad permite que todos los elementos del texto se relacionen para conseguir un:`,[`ritmo constante en su lectura`,`estilo literario más elaborado`,`significado global del conjunto`,`tono uniforme en las ideas`,`orden alfabético de los datos`],2],
+[`A un texto le puede faltar coherencia si existen inexactitudes e:`,[`sinónimos`,`acotaciones`,`digresiones`,`incongruencias`,`repeticiones`],3],
+[`Hay más entendimiento entre escritor y lector cuantos más sean los:`,[`años que se conocen`,`libros que han leído`,`idiomas que dominan`,`temas que discuten`,`conocimientos que comparten`],4],
+[`La coherencia responde a la pregunta:`,[`¿Quién produce el texto y para qué?`,`¿A quién se dirige el texto escrito?`,`¿Con qué intención se escribe esto?`,`¿Qué relación existe entre esas ideas?`,`¿En qué situación se hallan ambos?`],3],
+[`La coherencia de un texto depende de la relación de sus:`,[`sonidos entre sí`,`párrafos entre sí`,`títulos y portadas`,`signos de puntuación`,`autores y lectores`],1],
+[`El orden de los párrafos de un texto da lugar a:`,[`la rima del texto`,`el tono del texto`,`la estructura del texto`,`el registro del texto`,`la entonación del texto`],2],
+[`Las reglas de presentación de la información son:`,[`dos`,`tres`,`cinco`,`cuatro`,`seis`],3],
+[`La regla que retoma el tema con sinónimos y campos conceptuales es la de:`,[`repetición`,`relación`,`progresión temática`,`no contradicción`,`cohesión`],0],
+[`Según la regla de progresión temática, todo texto debe desarrollarse aportando:`,[`citas textuales de autores`,`nueva información relevante`,`los mismos datos repetidos`,`mayor cantidad de ejemplos`,`menos párrafos de apoyo`],1],
+[`La regla que indica que los enunciados no deben contradecirse es la de:`,[`repetición`,`relación`,`progresión temática`,`cohesión`,`no contradicción`],4],
+[`La regla según la cual los temas deben tener relación con el mundo imaginario o real planteado es la de:`,[`repetición`,`no contradicción`,`relación`,`progresión temática`,`cohesión`],2],
+[`La estructura del texto implica la selección y organización de la información, es decir, el orden en que aparecerán las:`,[`palabras`,`rimas`,`citas`,`ideas`,`cifras`],3],
+[`La estructura del texto debe ser progresiva y seguir:`,[`un plan previo`,`un borrador libre`,`una norma oral`,`un modelo poético`,`un orden azaroso`],0],
+[`Un defecto típico de la estructura del texto es:`,[`la progresión de las ideas`,`la falta de orden`,`el plan previo`,`la selección de datos`,`la organización lógica`],1],
+[`La estructura analizante (método deductivo) inicia con:`,[`la conclusión general del tema`,`un ejemplo tomado de la vida real`,`un resumen de todo lo expuesto`,`una pregunta que no se responde`,`el planteamiento de una tesis`],4],
+[`En la estructura sintetizante (método inductivo), la idea principal se halla:`,[`al inicio del texto`,`en el centro del texto`,`en cada uno de los párrafos`,`al final como conclusión`,`únicamente en el título`],3],
+[`Un texto con ordenación o estructura establecida es:`,[`el ensayo libre`,`el poema lírico`,`la noticia periodística`,`el cuento infantil`,`la anécdota personal`],2],
+[`Cuanto más extenso es el texto:`,[`menos incongruencias suelen aparecer`,`más sencilla resulta su revisión final`,`más dificultades hay para relacionar todo`,`menos párrafos son necesarios en él`,`más breve resulta su idea central`],2],
+[`Para revisar la coherencia se considera si existe una idea principal que:`,[`aglutine y dé sentido a las demás`,`repita todas las demás ideas`,`contradiga a la mayoría de ideas`,`aparezca solamente en el título`,`sea la más extensa del texto`],0],
+[`Al revisar la coherencia también se considera la relación entre los:`,[`sonidos del texto`,`autores del texto`,`párrafos que lo conforman`,`lectores del texto`,`títulos del texto`],2],
+[`Al revisar la coherencia se debe verificar si coexisten:`,[`sinónimos entre los párrafos`,`rimas entre los enunciados`,`citas entre los capítulos`,`contradicciones entre enunciados`,`ejemplos entre las ideas`],3],
+[`La cohesión es la cualidad que pone de manifiesto la unión o relación entre:`,[`sonidos, letras y sílabas`,`autores, lectores y críticos`,`títulos, capítulos y libros`,`personajes, tiempo y espacio`,`ideas, enunciados y párrafos`],4],
+[`Un texto coherente tendrá habitualmente:`,[`un único mecanismo de cohesión`,`varios o muchos mecanismos de cohesión`,`ningún mecanismo de cohesión visible`,`pocos mecanismos de cohesión`,`mecanismos de cohesión opuestos`],1],
+[`Los mecanismos que facilitan la organización de los elementos del texto cohesionan:`,[`relacionando`,`repitiendo`,`organizando`,`resumiendo`,`enlazando`],2],
+[`Los mecanismos que facilitan la referencia a elementos del texto, a partir de la repetición, cohesionan:`,[`organizando`,`puntuando`,`resumiendo`,`relacionando`,`ordenando`],3],
+[`La puntuación del párrafo y de la frase es un elemento de:`,[`repetición fónica`,`correferencia léxica`,`organización del texto`,`adecuación del texto`,`digresión del texto`],2],
+[`Los nexos organizadores del texto se denominan:`,[`acotaciones del texto`,`marcadores del discurso`,`elementos deícticos`,`digresores del texto`,`interlocutores`],1],
+[`Los marcadores del discurso pueden ser:`,[`concretos`,`reformuladores`,`discretos`,`de posición`,`de lugar`],1],
+[`Los comentadores, ordenadores y digresores forman parte de los marcadores:`,[`reformuladores`,`conectores`,`estructuradores de la información`,`operadores discursivos`,`de control o contacto`],2],
+[`Son comentadores:`,[`por cierto, a propósito`,`en suma, en resumen`,`por último, en fin`,`pues, bien, pues bien`,`mejor dicho, más bien`],3],
+[`Es un ordenador de apertura:`,[`por último`,`en fin`,`luego`,`finalmente`,`en primer lugar`],4],
+[`Es un ordenador de continuidad:`,[`primeramente`,`en segundo lugar`,`por último`,`por un lado`,`en fin`],1],
+[`Es un ordenador de cierre:`,[`luego`,`después`,`así mismo`,`por último`,`por otra parte`],3],
+[`Son marcadores digresores:`,[`por cierto, a propósito`,`pues, bien`,`en suma, en resumen`,`oye, mira`,`o sea, es decir`],0],
+[`Un conector aditivo que vincula dos miembros del mismo tipo es:`,[`además`,`encima`,`incluso`,`por añadidura`,`a parte`],2],
+[`Un conector aditivo que vincula dos miembros no del mismo tipo es:`,[`incluso`,`es más`,`por añadidura`,`en cambio`,`por ejemplo`],2],
+[`Son conectores consecutivos:`,[`en cambio, por el contrario`,`así pues, por consiguiente`,`es decir, o sea`,`incluso, es más`,`por cierto, a propósito`],1],
+[`Son conectores contraargumentativos:`,[`por tanto, en consecuencia`,`así pues, de ahí`,`es decir, esto es`,`además, encima`,`sin embargo, no obstante`],4],
+[`Son reformuladores explicativos:`,[`mejor dicho, más bien`,`en suma, en resumen`,`o sea, es decir`,`en todo caso, de todas formas`,`por cierto, a propósito`],2],
+[`Son reformuladores rectificativos:`,[`o sea, esto es`,`en suma, en síntesis`,`a saber, es decir`,`mejor dicho, más bien`,`en todo caso, de todas formas`],3],
+[`Son reformuladores de distanciamiento:`,[`en cualquier caso, de todas formas`,`mejor dicho, más bien`,`en suma, en síntesis`,`o sea, a saber`,`es decir, en otras palabras`],0],
+[`Son reformuladores recapitulativos:`,[`en suma, en conclusión`,`mejor dicho, más bien`,`en todo caso, de todas formas`,`o sea, esto es`,`a saber, es decir`],0],
+[`Es un operador discursivo de refuerzo argumentativo:`,[`por ejemplo`,`bueno`,`en concreto`,`en especial`,`en efecto`],4],
+[`Es un operador discursivo de concreción:`,[`en realidad`,`de hecho`,`en el fondo`,`en concreto`,`en efecto`],3],
+[`El operador discursivo de formulación es:`,[`bueno`,`pues`,`bien`,`oiga`,`mira`],0],
+[`Son marcadores de control o contacto:`,[`pues, bien`,`en fin, luego`,`por cierto, a propósito`,`o sea, es decir`,`oye, mira`],4],
+[`La unión entre las frases hace que los enunciados contiguos estén:`,[`separados`,`invertidos`,`abreviados`,`repetidos`,`relacionados`],4],
+[`Una forma de unir frases es enganchar el inicio de la frase con:`,[`el título del texto`,`el nombre del autor`,`el final de la frase anterior`,`la última palabra del texto`,`el inicio de la primera frase`],2],
+[`Otra forma de unir frases es enganchar su inicio con algún aspecto o con la idea:`,[`global anterior`,`final del texto`,`central del título`,`de la rima`,`del último verso`],0],
+[`El uso reiterativo de enlaces para relacionar frases produce:`,[`mayor claridad`,`efectos negativos`,`más coherencia`,`mejor cohesión`,`más fluidez`],1],
+[`La repetición de algún elemento sirve para mantener viva la idea del texto o:`,[`la rima entre todos sus versos`,`la extensión de cada párrafo`,`la referencia a lo que se habla`,`la puntuación de cada frase`,`la estructura de su título`],2],
+[`Las repeticiones en un texto pueden ser a nivel:`,[`pragmático`,`fónico`,`ortográfico`,`semiótico`,`semiológico`],1],
+[`En la repetición a nivel fónico se utilizan:`,[`los sinónimos`,`los hiperónimos`,`los pronombres`,`las rimas`,`los antónimos`],3],
+[`La repetición de estructuras reitera la misma construcción:`,[`fónica y gráfica`,`léxica y semántica`,`morfológica o sintáctica`,`fonética y rítmica`,`pragmática y textual`],2],
+[`En la repetición de significados, lo habitual es repetir las:`,[`mismas palabras exactas`,`rimas de los versos`,`estructuras sintácticas`,`referencias al mismo objeto`,`letras iniciales`],3],
+[`Para repetir referencias se usan sinónimos, pronombres, hipónimos, hiperónimos y:`,[`rimas`,`acotaciones`,`antónimos`,`gestos`,`muletillas`],2],
+[`Según su estructura interna, los textos se clasifican en narrativo, descriptivo, dialogado, expositivo y:`,[`literario`,`periodístico`,`científico`,`argumentativo`,`poético`],3],
+[`El texto narrativo relata los acontecimientos que les suceden a diversos:`,[`lectores`,`autores`,`editores`,`críticos`,`personajes`],4],
+[`El autor del texto narrativo pretende que quien lee o escucha pueda:`,[`memorizar todos los datos dados`,`recrear la historia imaginándola`,`debatir cada una de las ideas`,`evaluar los argumentos del texto`,`aplicar las reglas del lenguaje`],1],
+[`Los elementos del texto narrativo son narrador, tiempo, espacio, personajes y:`,[`tesis`,`nudo`,`trama`,`desenlace`,`acotaciones`],2],
+[`El narrador es quien contempla los hechos y los cuenta de manera:`,[`desordenada`,`ordenada`,`confusa`,`abreviada`,`simbólica`],1],
+[`En el texto narrativo el narrador en 3ª persona puede ser:`,[`Protagonista principal`,`Observador`,`Personaje secundario`,`Personaje antagonista`,`Espectador`],1],
+[`El narrador omnisciente se caracteriza porque:`,[`cuenta solo lo que logra observar`,`es testigo que presenció los hechos`,`es el protagonista de la historia`,`lo sabe todo sobre los personajes`,`narra desde un personaje secundario`],3],
+[`El narrador observador cuenta lo que ve, de modo parecido a:`,[`una carta personal`,`un libro de texto`,`una obra de teatro`,`un diario íntimo`,`una cámara de cine`],4],
+[`El narrador de 1ª persona que es el protagonista se da en un texto:`,[`científico`,`autobiográfico`,`publicitario`,`periodístico`,`instructivo`],1],
+[`El narrador de 1ª persona como personaje secundario es:`,[`el protagonista de la historia`,`un narrador omnisciente`,`ajeno a la historia contada`,`un testigo de los hechos`,`el autor del texto`],3],
+[`En el texto narrativo, el autor puede retroceder en el relato mediante:`,[`un monólogo`,`una digresión`,`un flash-back`,`una acotación`,`una analogía`],2],
+[`Toda historia narrada ocurre en un orden:`,[`alfabético`,`temático`,`espacial`,`cronológico`,`jerárquico`],3],
+[`El elemento que indica el lugar donde ocurren los hechos es:`,[`el tiempo`,`el espacio`,`la trama`,`el narrador`,`el personaje`],1],
+[`Los personajes que participan en los hechos pueden ser principales o:`,[`omniscientes`,`observadores`,`secundarios`,`interlocutores`,`opositores`],2],
+[`Se conoce al personaje por sus descripciones, sus acciones y sus:`,[`rimas`,`citas`,`acotaciones`,`conversaciones`,`digresiones`],3],
+[`La trama o acción es el conjunto de:`,[`personajes principales`,`lugares descritos`,`hechos narrados`,`tiempos verbales`,`narradores`],2],
+[`La estructura del texto narrativo está formada por introducción, nudo y:`,[`tesis`,`desarrollo`,`conclusión`,`argumento`,`desenlace`],4],
+[`En la introducción del texto narrativo se plantea:`,[`el conflicto`,`la solución`,`el desenlace`,`la tesis`,`la situación inicial`],4],
+[`En el nudo del texto narrativo aparece un conflicto que altera:`,[`el desenlace`,`la situación inicial`,`el espacio`,`el narrador`,`el título`],1],
+[`En el desenlace del texto narrativo se encuentra:`,[`el conflicto`,`la tesis`,`la situación inicial`,`una solución al conflicto`,`un nuevo problema`],3],
+[`En la narración predominan los verbos de:`,[`estado`,`acción`,`pensamiento`,`deseo`,`mandato`],1],
+[`Los tiempos verbales de la narración son el pretérito perfecto simple y el:`,[`presente`,`futuro`,`pretérito imperfecto`,`condicional`,`imperativo`],2],
+[`La narración usa sintaxis compleja y oraciones:`,[`enunciativas`,`exhortativas`,`dubitativas`,`desiderativas`,`interrogativas`],0],
+[`En la narración se emplea el estilo directo en la redacción y el indirecto para:`,[`las descripciones`,`las voces de los personajes`,`los conectores`,`el narrador`,`el título`],1],
+[`Los recursos deícticos de la narración son los adverbios de lugar y tiempo y los:`,[`adjetivos`,`verbos`,`sustantivos`,`pronombres`,`artículos`],3],
+[`En la narración predominan los conectores:`,[`causales`,`adversativos`,`temporales`,`condicionales`,`concesivos`],2],
+[`El texto descriptivo realiza la representación verbal real de un objeto, persona, paisaje o emoción en:`,[`un momento determinado`,`varios momentos sucesivos`,`cualquier época histórica`,`un orden cronológico`,`un tiempo indefinido`],0],
+[`El texto descriptivo habitualmente aparece:`,[`siempre aislado`,`enmarcado en otro tipo de texto`,`solo en los poemas`,`al final de todo texto`,`únicamente en el teatro`],1],
+[`El texto descriptivo busca que el lector obtenga una imagen exacta de la realidad, una especie de:`,[`cuento oral`,`debate escrito`,`fotografía o pintura verbal`,`resumen escolar`,`crónica de hechos`],2],
+[`Los textos descriptivos son atemporales porque lo descrito:`,[`cambia con el tiempo`,`sigue un orden cronológico`,`relata acciones sucesivas`,`se detiene como un todo estático`,`narra un conflicto`],3],
+[`Según la perspectiva, la descripción puede ser técnica u objetiva y:`,[`literaria o subjetiva`,`formal o informal`,`breve o extensa`,`oral o escrita`,`directa o indirecta`],0],
+[`La descripción técnica u objetiva se utiliza en:`,[`los poemas líricos`,`las novelas de amor`,`los discursos políticos`,`los documentales científicos`,`las obras de teatro`],3],
+[`En la descripción técnica u objetiva el autor:`,[`expresa sus emociones`,`usa metáforas frecuentes`,`no manifiesta sus sentimientos`,`busca una estética agradable`,`refleja su subjetividad`],2],
+[`En la descripción literaria o subjetiva prima:`,[`la frialdad técnica`,`el lenguaje científico`,`la exactitud estadística`,`la subjetividad del autor`,`el vocabulario técnico`],3],
+[`La descripción literaria usa recursos estilísticos como:`,[`cifras y datos`,`tecnicismos exactos`,`definiciones precisas`,`gráficos y tablas`,`comparaciones y metáforas`],4],
+[`La descripción de un lugar se denomina:`,[`etopeya`,`prosopografía`,`topografía`,`retrato`,`autorretrato`],2],
+[`La descripción física de una persona se denomina:`,[`etopeya`,`topografía`,`caricatura`,`prosopografía`,`cronografía`],3],
+[`La descripción del carácter de una persona se denomina:`,[`etopeya`,`topografía`,`prosopografía`,`cronografía`,`biografía`],0],
+[`La descripción de un objeto considera material, color, tamaño, forma y:`,[`carácter`,`conducta`,`uso`,`aptitudes`,`hábitos`],2],
+[`Una de las características lingüísticas de la descripción es:`,[`La abundancia de adjetivos calificativos`,`La restricción de comparaciones`,`El uso de adverbios de lugar y tiempo`,`El predominio de conjunciones`,`El predominio de oraciones averbales`],0],
+[`En la descripción predominan el pretérito imperfecto y el presente de indicativo en:`,[`primera persona`,`segunda persona`,`tercera persona`,`primera del plural`,`segunda del plural`],2],
+[`En la descripción abundan los sustantivos y los:`,[`verbos de acción`,`conectores temporales`,`adverbios de tiempo`,`pronombres`,`adjetivos`],4],
+[`En la descripción predominan oraciones enunciativas y atributivas, con los verbos:`,[`hacer y tener`,`ir y venir`,`decir y creer`,`ser y estar`,`dar y poner`],3],
+[`En el diálogo se establece una conversación entre:`,[`un autor y su obra`,`dos o más personas`,`un narrador y un crítico`,`un lector y su libro`,`una persona y un texto`],1],
+[`En los textos literarios escritos, los diálogos forman parte de los cuentos, las novelas y las:`,[`crónicas`,`fábulas`,`epopeyas`,`obras de teatro`,`biografías`],3],
+[`Los elementos de un diálogo son interlocutores, acotaciones y:`,[`trama`,`narrador`,`desenlace`,`tesis`,`contexto`],4],
+[`Los interlocutores de un diálogo son los:`,[`lectores de la obra`,`narradores del cuento`,`personajes que intervienen`,`autores de la historia`,`críticos del diálogo`],2],
+[`Las acotaciones son explicaciones del narrador para situar:`,[`el marco del diálogo`,`el final de la obra`,`la tesis del autor`,`la rima del texto`,`el título del cuento`],0],
+[`En el diálogo, el contexto es la situación en que se encuentran los:`,[`lectores`,`narradores`,`hablantes`,`autores`,`críticos`],2],
+[`El texto de diálogo se caracteriza por el uso de:`,[`Frases cortas y sencillas`,`Frases elaboradas`,`Enunciados complejos`,`Oraciones simples y compuestas`,`Lenguaje sencillo y coloquial`],0],
+[`Las apelaciones directas al interlocutor se expresan con fórmulas como:`,[`por tanto, en conclusión`,`oye, mira, escucha`,`en primer lugar`,`sin embargo, no obstante`,`es decir, o sea`],1],
+[`Las referencias al emisor y al receptor se hacen mediante posesivos y:`,[`pronombres personales`,`adjetivos calificativos`,`verbos de acción`,`conjunciones`,`preposiciones`],0],
+[`Las circunstancias exteriores del diálogo se expresan por medio de demostrativos y:`,[`conjunciones`,`adverbios`,`preposiciones`,`interjecciones`,`artículos`],1],
+[`En el diálogo se emplean muletillas, frases hechas, palabras comodín y:`,[`tecnicismos`,`latinismos`,`arcaísmos`,`cultismos`,`expresiones familiares`],4],
+[`Los signos de puntuación son muy importantes en el diálogo porque informan de:`,[`la extensión de las frases`,`la entonación de las frases`,`el tiempo de las acciones`,`el lugar de los hechos`,`el carácter del hablante`],1],
+[`En los textos orales se presentan códigos no verbales, como:`,[`rimas y pausas`,`citas y notas`,`gestos y miradas`,`títulos y capítulos`,`signos y tildes`],2],
+[`El texto expositivo transmite información mediante una lectura:`,[`subjetiva de los datos`,`emotiva de los hechos`,`irónica de las ideas`,`objetiva de los datos`,`persuasiva del tema`],3],
+[`Otra denominación del texto expositivo es texto:`,[`apelativo`,`lírico`,`explicativo`,`dialogal`,`retórico`],2],
+[`Es un ejemplo de texto expositivo:`,[`el discurso político`,`la enciclopedia`,`la publicidad`,`el debate`,`la novela`],1],
+[`El texto expositivo presenta un concepto central e información complementaria, con estructura de presentación, desarrollo y:`,[`conclusión`,`nudo`,`desenlace`,`argumentación`,`tesis`],0],
+[`El texto expositivo explica un tema de manera:`,[`subjetiva`,`emotiva`,`objetiva`,`persuasiva`,`irónica`],2],
+[`El texto expositivo está dirigido a un receptor:`,[`únicamente especialista`,`solo infantil`,`exclusivamente individual`,`individual o colectivo`,`siempre desconocido`],3],
+[`En el texto expositivo se elimina la:`,[`claridad`,`ambigüedad`,`objetividad`,`estructura`,`información`],1],
+[`En la exposición, "clara" significa utilizar:`,[`un lenguaje técnico`,`un lenguaje poético`,`un lenguaje sencillo`,`un lenguaje coloquial`,`un lenguaje opinativo`],2],
+[`En la exposición, "ordenada" se refiere a una:`,[`opinión personal`,`exposición lógica`,`descripción poética`,`argumentación libre`,`narración temporal`],1],
+[`En la exposición objetiva, el emisor no debe aportar:`,[`datos verificables`,`ejemplos claros`,`definiciones precisas`,`su opinión sobre el tema`,`conceptos básicos`],3],
+[`La estructura del texto expositivo está constituida por:`,[`Introducción, argumentación y conclusión`,`Introducción, desarrollo y conclusión`,`Introducción, exposición y conclusión`,`Introducción, análisis y conclusión`,`Introducción, interpretación y conclusión`],1],
+[`La función del párrafo de introducción es presentar el problema, plantear la tesis, contextualizar y:`,[`resumir el texto completo`,`cerrar el tema tratado`,`atraer el interés del lector`,`refutar la tesis planteada`,`dejar un buen recuerdo final`],2],
+[`A veces conviene dejar el párrafo de introducción para ser:`,[`omitido`,`repetido`,`copiado`,`redactado al final`,`traducido`],3],
+[`El párrafo de introducción puede redactarse a manera de:`,[`frases admirativas`,`frases irónicas`,`síntesis`,`enumeraciones`,`enunciados indirectos`],2],
+[`La introducción en forma de síntesis suele ocasionar que el desarrollo sea:`,[`imprevisible y breve`,`previsible y reiterativo`,`confuso y ambiguo`,`poético y subjetivo`,`lento y descriptivo`],1],
+[`La anécdota en la introducción es una historia que sirve para:`,[`refutar la tesis`,`cerrar el texto`,`resumir el tema`,`atraer e implicar al lector`,`enumerar los datos`],3],
+[`La cita en la introducción puede ser desde un refrán hasta:`,[`una receta`,`un poema`,`un informe`,`una noticia`,`un manual`],1],
+[`En la introducción con frases interrogativas, la primera frase:`,[`resume el tema central`,`plantea el problema del texto`,`cierra la idea principal`,`ilustra el último aspecto`,`repite la tesis del autor`],1],
+[`La analogía en la introducción compara el tema del texto con:`,[`una cita célebre`,`una anécdota personal`,`una situación semejante`,`una pregunta abierta`,`un resumen previo`],2],
+[`El párrafo de desarrollo constituye la parte más:`,[`breve del texto`,`extensa del texto`,`subjetiva del texto`,`irónica del texto`,`simple del texto`],1],
+[`El párrafo de desarrollo puede ser de enumeración, transición, comparación/contraste o de:`,[`causa/efecto`,`introducción`,`conclusión`,`encabezamiento`,`prospección`],0],
+[`Un objetivo del párrafo de conclusión es:`,[`presentar el problema`,`plantear la tesis`,`contextualizar el tema`,`atraer el interés inicial`,`resumir el sentido general`],4],
+[`El párrafo de conclusión también busca redondear el texto dándole pleno sentido y:`,[`dejar un buen recuerdo`,`plantear nuevos temas`,`presentar la tesis`,`iniciar un debate`,`citar a los autores`],0],
+[`La conclusión con frase interrogativa plantea cuestiones:`,[`ya resueltas`,`no resueltas`,`obvias`,`irrelevantes`,`inventadas`],1],
+[`En la conclusión, la anécdota recupera lo esencial del texto mediante elementos:`,[`poéticos`,`técnicos`,`narrativos`,`científicos`,`retóricos`],2],
+[`En la conclusión, la cita es posible siempre y cuando tenga relación con:`,[`el autor del texto`,`el tema expuesto`,`el lector del texto`,`el título del libro`,`el tiempo del hecho`],1],
+[`En la conclusión, la analogía compara el tema con una situación semejante para:`,[`refutar las ideas`,`iniciar el debate`,`cerrar el párrafo`,`reforzar las ideas expuestas`,`plantear nuevas dudas`],3],
+[`En la conclusión, la síntesis presenta un resumen de las ideas:`,[`secundarias del texto`,`accesorias del texto`,`opuestas del texto`,`olvidadas del texto`,`esenciales del texto`],4],
+[`El texto expositivo se redacta en segunda o tercera persona del singular o en:`,[`primera persona del plural`,`primera persona del singular`,`tercera persona del plural`,`segunda persona del plural`,`primera persona del dual`],0],
+[`El tiempo verbal más utilizado en la exposición es el:`,[`pretérito perfecto`,`pretérito imperfecto`,`presente del indicativo`,`futuro del subjuntivo`,`condicional simple`],2],
+[`El modo imperativo se usa en la exposición en las recetas de cocina y los:`,[`manuales de instrucciones`,`poemas líricos`,`cuentos infantiles`,`discursos políticos`,`debates académicos`],0],
+[`En la exposición se emplean oraciones:`,[`exclamativas simples`,`dubitativas breves`,`desiderativas cortas`,`exhortativas largas`,`enunciativas complejas`],4],
+[`En la exposición se utiliza un léxico:`,[`coloquial y familiar`,`específico del tema`,`poético y figurado`,`ambiguo y variable`,`vulgar y cotidiano`],1],
+[`En la exposición se emplea un lenguaje claro y neutro, con ausencia de:`,[`definiciones`,`ejemplos`,`recursos literarios`,`conectores`,`explicaciones`],2],
+[`Entre los mecanismos de cohesión de la exposición abundan los ordenadores, explicativos y:`,[`consecutivos`,`adversativos`,`temporales`,`concesivos`,`condicionales`],0],
+[`En la exposición se realiza una descripción:`,[`breve y poética`,`a detalle`,`vaga y general`,`subjetiva`,`simbólica`],1],
+[`Las definiciones en la exposición son:`,[`subjetivas y literarias`,`informativas y objetivas`,`irónicas y humorísticas`,`breves y ambiguas`,`opinativas y emotivas`],1],
+[`Las comparaciones con otros conceptos más familiares sirven en la exposición para mejorar:`,[`la rima del texto`,`la comprensión del texto`,`la extensión del texto`,`el tono del texto`,`la belleza del texto`],1],
+[`En la exposición se usan ejemplos para:`,[`explicar conceptos`,`refutar tesis`,`iniciar el texto`,`atraer lectores`,`resumir ideas`],0],
+[`El texto argumentativo está destinado únicamente a:`,[`informar objetivamente`,`narrar sucesos`,`convencer de una tesis`,`describir paisajes`,`explicar conceptos`],2],
+[`El texto argumentativo se utiliza en conversaciones cotidianas y, en lo académico, en los:`,[`ensayos argumentativos`,`informes técnicos`,`resúmenes escolares`,`manuales de uso`,`artículos divulgativos`],0],
+[`Los argumentos son:`,[`la idea que se desea hacer aceptar`,`los datos y pruebas que apoyan las ideas`,`la conclusión que cierra el texto`,`la introducción que plantea el tema`,`el resumen de los datos recogidos`],1],
+[`La tesis es:`,[`un dato estadístico confiable`,`un ejemplo tomado del diario`,`una anécdota personal del autor`,`la idea que el receptor debe aceptar`,`una cita célebre sobre el tema`],3],
+[`En el texto argumentativo, el emisor:`,[`no expresa su opinión`,`opina y expresa sus creencias`,`es completamente neutral`,`evita toda valoración`,`solo describe los hechos`],1],
+[`El texto argumentativo es muy subjetivo, a diferencia del texto:`,[`narrativo`,`dialogado`,`descriptivo`,`literario`,`expositivo`],4],
+[`En el texto argumentativo predomina la función:`,[`poética del lenguaje`,`informativa del lenguaje`,`apelativa del lenguaje`,`emotiva del lenguaje`,`referencial del lenguaje`],2],
+[`El texto argumentativo está siempre presente en los discursos políticos, la publicidad y el:`,[`debate`,`cuento`,`informe`,`diario`,`manual`],0],
+[`El texto argumentativo se estructura en introducción, argumentación y:`,[`desenlace`,`nudo`,`desarrollo`,`conclusión`,`tesis`],3],
+[`En la introducción del texto argumentativo se presenta la:`,[`conclusión`,`tesis`,`anécdota`,`síntesis`,`analogía`],1],
+[`La argumentación puede darse en forma:`,[`monologada o dialogada`,`oral o narrada`,`poética o lírica`,`breve o resumida`,`simple o directa`],0],
+[`La argumentación es la base fundamental del texto y debe ocupar:`,[`un único párrafo breve`,`la mitad exacta del texto`,`la menor parte del texto`,`la mayor parte del texto`,`solo la introducción`],3],
+[`En la conclusión argumentativa se sintetiza lo expuesto, resaltando los argumentos más:`,[`breves y simples`,`antiguos y conocidos`,`importantes o convincentes`,`confusos y extensos`,`técnicos y complejos`],2],
+[`La conclusión argumentativa algunas veces plantea una pregunta para que la responda el lector o para:`,[`iniciar un nuevo tema`,`fijar en él la tesis planteada`,`presentar otra tesis distinta`,`cerrar el debate de ideas`,`citar una autoridad`],1],
+[`En el argumento de comparación, el punto de vista que se desea imponer se compara con otro hecho de:`,[`naturaleza opuesta`,`naturaleza similar`,`mayor antigüedad`,`menor importancia`,`distinto origen`],1],
+[`El argumento de autoridad se apoya en el prestigio de:`,[`un autor desconocido`,`quien es autoridad en el tema`,`un testigo cualquiera`,`un lector especializado`,`el propio emisor`],1],
+[`Los argumentos a utilizarse en el texto argumentativo pueden ser de:`,[`Implicación`,`Oposición`,`Contraste`,`Autoridad`,`Alcance`],3],
+[`En el argumento de ejemplos se utilizan anécdotas, metáforas y:`,[`cifras exactas`,`tablas de datos`,`frases famosas`,`fuentes oficiales`,`estudios científicos`],2],
+[`El argumento de probabilidades es de carácter científico y se fundamenta en datos:`,[`anecdóticos`,`personales`,`literarios`,`estadísticos`,`subjetivos`],3],
+[`El texto argumentativo se redacta en:`,[`segunda persona del plural`,`primera persona del plural`,`primera o tercera del singular`,`segunda persona del singular`,`tercera persona del plural`],2],
+[`El texto argumentativo usa una sintaxis:`,[`muy simple`,`muy compleja`,`muy breve`,`poco variada`,`casi nula`],1],
+[`Las modalidades oracionales del texto argumentativo incluyen la enunciativa, interrogativa, exhortativa, dubitativa y:`,[`desiderativa`,`narrativa`,`descriptiva`,`expositiva`,`apelativa`],0],
+[`En el texto argumentativo predominan los verbos de:`,[`acción`,`estado`,`pensamiento`,`movimiento`,`sensación`],2],
+[`En el texto argumentativo abundan los adjetivos:`,[`técnicos`,`neutros`,`valorativos`,`numerales`,`demostrativos`],2],
+[`Los marcadores discursivos del texto argumentativo ponen en evidencia:`,[`el punto de vista del emisor`,`la estructura del título`,`los datos del receptor`,`el tiempo de los hechos`,`la rima del texto`],0]
+],
+9: [
+[`La comprensión lectora es:`,[`Un proceso constructivo y de interacción`,`Una actividad constructivista`,`Un instrumento de interacción`,`Habilidad inicial para la lectura`,`Conocimiento adquirido`],0],
+[`Las actividades de la lectura comprensiva son:`,[`Constructiva, estratégica y armónica`,`Estratégica constructiva e interactiva`,`Interactiva, social y económica`,`Constructiva, social y estratégica`,`Literal, inferencial e interactiva`],1],
+[`El nivel de comprensión inferencial implica que:`,[`El lector formule preguntas`,`El lector pueda formular hipótesis`,`El lector realice juicios de valor`,`El lector responda a las preguntas formuladas`,`El lector emita su juicio valorativo`],1],
+[`El reconocer y recordar sobre el texto se manifiesta en el nivel de comprensión:`,[`Literal`,`Crítica`,`Global`,`Metacognitiva`,`De la apreciación lectora`],0],
+[`El nivel que permite la reorganización de la información es el:`,[`Primero`,`Segundo`,`Tercero`,`Cuarto`,`Quinto`],1],
+[`Para lograr una comprensión global el lector debe:`,[`Reproducir de manera esquemática el texto`,`Categorizar a personas, objetos y lugares`,`Realizar la síntesis de las ideas del texto`,`Extraer la esencia del texto`,`Identificar la utilidad del texto`],3],
+[`La lectura crítica conlleva un juicio sobre:`,[`La ética`,`La realidad`,`Los personajes`,`El autor`,`El lector`],1],
+[`La apreciación lectora permite realizar:`,[`Una apreciación objetiva del contenido textual`,`Una crítica constructiva del texto`,`Una consideración objetiva de ciertas características textuales`,`Un informe objetivo del texto`,`Un resumen del texto`],2],
+[`Una dificultad que se presenta para la comprensión de textos es:`,[`Escasez de hábito lector`,`La pobreza de vocabulario`,`Deficiencias en la codificación`,`Problemas al transmitir el mensaje`,`Las interferencias en el mensaje`],1],
+[`La capacidad de discriminar la información relevante de la complementaria es un indicador para evaluar el nivel:`,[`Literal`,`Global`,`Crítico`,`Inferencial`,`Textual`],3],
+[`En la definición de comprensión lectora, el lector aporta sus:`,[`Estructuras y contenidos del escrito`,`Expectativas y conocimientos previos`,`Vocabulario y ortografía adecuados`,`Propósitos y evaluaciones docentes`,`Hábitos y preferencias personales`],1],
+[`Los tres elementos que implica la comprensión lectora son:`,[`Lector, autor y actividad de lectura`,`Texto, autor y actividad de síntesis`,`Lector, texto y contexto situacional`,`Lector, texto y actividad de comprensión`,`Texto, contexto y actividad de memoria`],3],
+[`Como elemento de la comprensión lectora, el lector aporta sus:`,[`Vocabulario, ortografía y gramática previa`,`Estímulos, signos y significados escritos`,`Capacidades, conocimientos y estrategias`,`Expectativas, hábitos y emociones previas`,`Contenidos, estructuras y formatos dados`],2],
+[`En la comprensión lectora, el texto es:`,[`Únicamente un escrito de tipo literario`,`Solo el material impreso en un libro`,`Todo mensaje transmitido de manera oral`,`Un conjunto de reglas gramaticales fijas`,`Cualquier estímulo que pueda ser leído`],4],
+[`Los tres componentes básicos de la actividad de comprensión son los propósitos del lector, los procesos mentales y:`,[`Las estrategias de estudio que usa el docente`,`Las consecuencias de la lectura para el lector`,`Las características físicas y visuales del texto`,`Los conocimientos previos que tiene el emisor`,`Las normas de redacción que aplica el autor`],1],
+[`Según el texto guía, la lectura comprensiva es, en esencia, una actividad:`,[`Motriz`,`Auditiva`,`Mental`,`Visual`,`Emocional`],2],
+[`En la actividad constructiva, el buen lector no pretende:`,[`Elaborar una representación personal`,`Copiar o retener con exactitud el texto`,`Modificar sus esquemas mentales previos`,`Asimilar la información que va leyendo`,`Construir conocimientos a partir del texto`],1],
+[`En la actividad constructiva, la representación de la información que construye el lector es:`,[`Exacta y literal`,`Breve y esquemática`,`Amplia y detallada`,`Fiel y personal`,`Formal y académica`],3],
+[`Según el constructivismo, en el acto de leer el lector va asimilando, construyendo y modificando sus:`,[`Esquemas mentales`,`Textos anteriores`,`Signos gráficos`,`Reglas textuales`,`Normas de lectura`],0],
+[`La actividad interactiva se da mediante la interacción activa entre el lector, el texto y el:`,[`Autor`,`Emisor`,`Contexto`,`Editor`,`Receptor`],2],
+[`En la actividad interactiva, el contexto comprende:`,[`Lo que plasmó el escritor en su escrito`,`Los conocimientos previos del buen lector`,`Los esquemas mentales que el lector posee`,`La situación y las circunstancias de lectura`,`Los objetivos y el plan que se plantea`],3],
+[`En la actividad estratégica, el buen lector se plantea objetivos y un plan, por lo menos:`,[`Escrito`,`Público`,`Detallado`,`Implícito`,`Grupal`],3],
+[`Las estrategias de lectura que usa el buen lector le ayudan a:`,[`Alcanzar sus objetivos de lectura`,`Memorizar el texto de forma exacta`,`Copiar la información del texto`,`Evitar la interacción con el contexto`,`Reproducir los esquemas del autor`],0],
+[`Los cuatro niveles de procesamiento textual son:`,[`Léxico, fonético, semántico-pragmático y referencial`,`Fonológico, sintáctico, semántico-pragmático y textual`,`Léxico, sintáctico, semántico-pragmático y referencial`,`Léxico, sintáctico, semántico-pragmático e inferencial`,`Léxico, sintáctico, semántico-pragmático y literal`],2],
+[`El procesamiento textual más cercano a la entrada sensorial es el:`,[`Sintáctico`,`Referencial`,`Inferencial`,`Estructural`,`Léxico`],4],
+[`El procesamiento léxico incluye la resolución de los aspectos:`,[`Perceptivos superficiales del mensaje`,`Estructurales profundos del texto`,`Valorativos y críticos del mensaje`,`Pragmáticos e intencionales del autor`,`Referenciales y mentales del lector`],0],
+[`El procesamiento léxico supone la identificación de las palabras y de los:`,[`Significados que las relacionan entre sí`,`Sonidos y los fonemas que las componen`,`Propósitos que motivan su uso en el texto`,`Esquemas que organizan su empleo textual`,`Contextos sociales que las rodean al leer`],1],
+[`El diccionario mental o léxico es el lugar donde se almacena:`,[`La estructura sintáctica de las frases`,`La intención comunicativa del autor`,`El modelo mental que elabora el lector`,`Las relaciones de importancia entre ideas`,`El significado de todas las palabras`],4],
+[`El procesamiento sintáctico incluye la identificación de las relaciones:`,[`Estructurales entre las palabras`,`De significado entre las ideas`,`De importancia entre los párrafos`,`De intención entre autor y lector`,`Causales entre los personajes`],0],
+[`La identificación de las relaciones estructurales entre las palabras es básica para establecer el significado de:`,[`La frase`,`El fonema`,`El párrafo`,`El texto`,`La lectura`],0],
+[`El procesamiento semántico-pragmático establece las relaciones de significado entre:`,[`Las frases que forman cada párrafo`,`Las ideas que sustentan cada tesis`,`Las palabras que componen cada oración`,`Las oraciones que integran cada texto`,`Las letras que forman cada palabra`],2],
+[`En el procesamiento semántico-pragmático se establecen relaciones de importancia entre:`,[`Las ideas que componen el texto`,`Las palabras que forman la oración`,`Los sonidos que forman las palabras`,`Los niveles que explican la lectura`,`Los lectores que interpretan el texto`],0],
+[`El procesamiento semántico-pragmático permite identificar:`,[`Los sonidos y fonemas de las palabras`,`Las relaciones entre las palabras`,`La estructura propia de cada frase`,`El modelo mental que se elabora`,`Los propósitos e intenciones del autor`],4],
+[`En el procesamiento referencial se elabora un:`,[`Esquema léxico`,`Modelo mental`,`Mapa sintáctico`,`Resumen global`,`Juicio crítico`],1],
+[`La comprensión lectora es un proceso interactivo entre las características del texto y:`,[`Las intenciones del editor`,`Las normas del idioma`,`Los hábitos del escritor`,`Los conocimientos del lector`,`Las opiniones del docente`],3],
+[`Los diferentes conocimientos del lector influyen en:`,[`La extensión de cada texto`,`El estilo propio del autor`,`El procesamiento textual`,`La ortografía del escrito`,`El formato de la lectura`],2],
+[`Según el texto guía, leer es algo más que:`,[`Memorizar párrafos y repetir sus contenidos`,`Clasificar ideas y ordenar todos sus detalles`,`Reconocer autores y citar todas sus obras`,`Resumir textos y copiar todas sus ideas`,`Decodificar palabras y encadenar significados`],4],
+[`Los modelos de comprensión lectora consideran niveles que van desde:`,[`Los grafemas hasta el texto como un todo`,`Las palabras hasta el párrafo completo`,`Los fonemas hasta la oración simple`,`Las ideas hasta el tema central del texto`,`Las frases hasta la lectura crítica`],0],
+[`Los niveles de comprensión lectora, en orden, son:`,[`Literal, inferencial, reorganización, crítica y apreciación`,`Literal, reorganización, inferencial, crítica y apreciación`,`Literal, reorganización, inferencial, apreciación y crítica`,`Reorganización, literal, inferencial, crítica y apreciación`,`Literal, reorganización, crítica, inferencial y apreciación`],1],
+[`En el primer nivel de comprensión (literal), el lector utiliza sus capacidades fundamentales de:`,[`Inferir y deducir`,`Juzgar y valorar`,`Reconocer y recordar`,`Clasificar y sintetizar`,`Apreciar y criticar`],2],
+[`Una pregunta propia del nivel literal es la que pide:`,[`Inferir detalles que no están en el texto`,`Emitir juicios sobre la realidad o fantasía`,`Condensar todo el texto en un breve resumen`,`Reconocer nombres, personajes y el tiempo`,`Apreciar la ironía y el humor del autor`],3],
+[`El nivel de reorganización de la información presenta una nueva ordenación de las ideas mediante procesos de:`,[`Inferencia y deducción`,`Juicio y valoración`,`Reconocimiento y recuerdo`,`Impresión y apreciación`,`Clasificación y síntesis`],4],
+[`La capacidad del lector de reproducir de manera esquemática el texto se denomina:`,[`Resumen`,`Síntesis`,`Clasificación`,`Bosquejo`,`Inferencia`],3],
+[`Condensar el texto y refundir diversas ideas o hechos corresponden, respectivamente, a:`,[`Bosquejo y resumen`,`Resumen y síntesis`,`Síntesis y resumen`,`Clasificación y bosquejo`,`Bosquejo y síntesis`],1],
+[`Los dos primeros niveles de comprensión (literal y reorganización) permiten:`,[`La apreciación estética y el juicio de valores`,`La inferencia de ideas y de rasgos ocultos`,`La reflexión crítica y la metacognición`,`La creatividad y el aprendizaje autónomo`,`La comprensión global y la información concreta`],4],
+[`Para lograr una comprensión global se debe determinar la idea principal de un tema o:`,[`Identificar dicho tema`,`Resumir su contenido`,`Inferir su moraleja`,`Criticar su estructura`,`Reconocer su autor`],0],
+[`La localización de la información se realiza a partir del propio texto y de la información:`,[`Implícita`,`Explícita`,`Inferida`,`Valorativa`,`Contextual`],1],
+[`Entre los elementos esenciales de un mensaje que se identifican al localizar información están:`,[`Estilo, ironía y humor`,`Causas, juicios y valores`,`Personajes, tiempo y escenario`,`Hipótesis, ideas y moraleja`,`Fonemas, grafemas y sílabas`],2],
+[`En el nivel inferencial el lector une al texto su:`,[`Memoria literal`,`Estilo de lectura`,`Juicio de valores`,`Experiencia personal`,`Fluidez del habla`],3],
+[`Una de las inferencias propias del nivel inferencial es la de:`,[`Detalles que aparecen escritos en el texto`,`Ideas principales dichas de modo explícito`,`Lugares y épocas citados dentro del texto`,`Causas y efectos señalados por el escritor`,`Rasgos de personajes no presentes en el texto`],4],
+[`Inferir las ideas secundarias permite determinar el orden en que deben estar si en el texto:`,[`No aparecen ordenadas`,`Están muy resumidas`,`Son demasiado extensas`,`Se presentan repetidas`,`Faltan las ideas centrales`],0],
+[`En el nivel inferencial se interpreta el texto mediante deducciones sobre ideas:`,[`Literales del texto`,`Explícitas del texto`,`Escritas del texto`,`No explícitas del texto`,`Superficiales del texto`],3],
+[`La comprensión inferencial depende, en mayor o menor medida, del:`,[`Número de párrafos que contiene el texto`,`Conocimiento del mundo que tiene el lector`,`Vocabulario técnico que emplea el escritor`,`Tamaño de letra y formato del texto impreso`,`Idioma original en que fue escrito el texto`],1],
+[`Además de los juicios sobre la realidad y la fantasía, la lectura crítica conlleva el juicio de:`,[`Hechos`,`Autores`,`Valores`,`Estilos`,`Tiempos`],2],
+[`Los juicios emitidos en la lectura crítica permiten la reflexión sobre:`,[`El autor del texto`,`La edición del libro`,`El idioma del texto`,`El contenido del texto`,`La extensión del texto`],3],
+[`En la lectura crítica, el lector evalúa las afirmaciones del texto contrastándolas con su propio:`,[`Estilo de redacción`,`Vocabulario técnico`,`Nivel de fluidez`,`Hábito de lectura`,`Conocimiento del mundo`],4],
+[`El impacto del texto en el lector que se aprecia en el quinto nivel es:`,[`Psicológico y estético`,`Social y económico`,`Literal y global`,`Crítico y moral`,`Léxico y sintáctico`],0],
+[`Las inferencias sobre relaciones lógicas se refieren a motivos, posibilidades y causas:`,[`Sociales y económicas`,`Psicológicas y físicas`,`Literales y globales`,`Léxicas y sintácticas`,`Formales y estéticas`],1],
+[`Son inferencias restringidas al texto las relativas a:`,[`Conjeturas e hipótesis del propio lector`,`Juicios sobre la realidad o la fantasía`,`Referencias pronominales y ambigüedades léxicas`,`Resúmenes y bosquejos de todo el contenido`,`Detalles adicionales añadidos por el lector`],2],
+[`La reflexión sobre la forma del texto requiere del lector:`,[`Cercanía afectiva para opinar con subjetividad`,`Memoria exacta para recontar los detalles`,`Resumen previo para una síntesis de ideas`,`Distanciamiento para una consideración objetiva`,`Hipótesis previas para inferir las ideas`],3],
+[`Entre las características textuales que se aprecian en el quinto nivel están:`,[`La fluidez, la memoria y el vocabulario`,`La síntesis, el bosquejo y el resumen`,`El recuerdo, el recuento y la localización`,`El tema, la idea principal y los detalles`,`La ironía, el humor y el doble sentido`],4],
+[`El estilo, según el texto guía, son las características que configuran la base de:`,[`La obra del autor`,`La memoria del lector`,`El contexto social`,`La idea principal`,`El nivel literal`],0],
+[`Entre las dificultades de la comprensión lectora se señalan los problemas de memoria por:`,[`Olvido`,`Cansancio`,`Saturación`,`Distracción`,`Ansiedad`],2],
+[`Una dificultad en la lectura comprensiva es la deficiencia en la fluidez del:`,[`Texto`,`Estilo`,`Léxico`,`Tema`,`Habla`],4],
+[`Una dificultad señalada en el texto es la deficiencia en la:`,[`Redacción`,`Pronunciación`,`Caligrafía`,`Decodificación`,`Codificación`],3],
+[`La práctica habitual para evaluar la comprensión lectora consiste en presentar un texto acompañado de:`,[`Un resumen`,`Un cuestionario`,`Un bosquejo`,`Un glosario`,`Un esquema`],1],
+[`Se sugieren indicadores más confiables porque la práctica habitual de evaluación:`,[`Siempre asegura la comprensión del texto`,`Solo evalúa el nivel crítico del lector`,`Evita el uso de las preguntas literales`,`Exige un gran esfuerzo del estudiante`,`No siempre asegura la comprensión del texto`],4],
+[`El nivel literal se refiere a la identificación de información que está:`,[`Oculta en el texto`,`Inferida del texto`,`Explícita en el texto`,`Ausente del texto`,`Criticada del texto`],2],
+[`El nivel literal no requiere mucho esfuerzo porque solo se necesita:`,[`Inferir la idea oculta del autor`,`Juzgar el lenguaje que se emplea`,`Formular conclusiones propias`,`Cotejar la pregunta con el texto`,`Predecir el final de la narración`],3],
+[`En la comprensión literal intervienen procesos cognitivos:`,[`Elementales`,`Complejos`,`Creativos`,`Autónomos`,`Valorativos`],0],
+[`Un indicador para evaluar el nivel literal es:`,[`La predicción de los finales`,`La ubicación de los personajes`,`La formulación de conclusiones`,`La argumentación de puntos de vista`,`La valoración del lenguaje empleado`],1],
+[`El nivel inferencial se presenta cuando el estudiante obtiene información nueva a partir de datos:`,[`Explícitos`,`Ocultos`,`Valorativos`,`Ausentes`,`Contextuales`],0],
+[`La información nueva que obtiene el estudiante en el nivel inferencial puede referirse a:`,[`Los nombres y los personajes citados`,`Los sonidos y fonemas de las palabras`,`Las opiniones personales del lector`,`El estilo literario propio del autor`,`Las enseñanzas o las conclusiones`],4],
+[`El estudiante infiere cuando es capaz de explicar:`,[`Los nombres, lugares y tiempos exactos`,`Los esquemas, ideas y resúmenes previos`,`Las ambigüedades y el doble sentido`,`Los juicios, valores y opiniones propias`,`Los fonemas, sonidos y palabras leídas`],2],
+[`En el nivel inferencial se determina el propósito comunicativo y se establecen relaciones complejas entre:`,[`Dos o más párrafos`,`Dos o más palabras`,`Dos o más lectores`,`Dos o más textos`,`Dos o más autores`],3],
+[`Un proceso cognitivo de mayor complejidad que interviene en el nivel inferencial es la:`,[`Identificación`,`Localización`,`Memorización`,`Repetición`,`Abstracción`],4],
+[`Un indicador para evaluar el nivel inferencial es:`,[`Organizar la información en mapas conceptuales`,`Ubicar a los personajes dentro del relato leído`,`Reconocer los escenarios y ejemplos citados`,`Juzgar el comportamiento de los personajes`,`Opinar sobre la organización y coherencia`],0],
+[`El nivel crítico se produce cuando el estudiante enjuicia y valora el texto en sus aspectos formales o en su:`,[`Extensión`,`Contenido`,`Formato`,`Título`,`Edición`],1],
+[`Se comprende críticamente al emitir apreciaciones personales sobre la cohesión y:`,[`La extensión del texto`,`La fluidez del lector`,`La coherencia del texto`,`El contexto del autor`,`La memoria del lector`],2],
+[`En el nivel crítico también se comprende al opinar sobre el comportamiento de los personajes o sobre:`,[`La causa explícita de los hechos`,`El propósito comunicativo del autor`,`Los finales posibles del relato`,`Las ideas ocultas en el escrito`,`La presentación general del texto`],4],
+[`Los procesos cognitivos que intervienen en la comprensión crítica son:`,[`Identificación y discriminación elemental de datos`,`Reconocimiento y recuerdo de detalles explícitos`,`Clasificación y bosquejo de las ideas centrales`,`Análisis, síntesis, enjuiciamiento y valoración`,`Predicción y deducción de conclusiones del texto`],3],
+[`En el nivel crítico el estudiante desarrolla su creatividad y su capacidad de aprender en forma:`,[`Pasiva`,`Guiada`,`Autónoma`,`Literal`,`Repetitiva`],2],
+[`La metacognición forma parte del nivel:`,[`Crítico`,`Literal`,`Global`,`Textual`,`Léxico`],0],
+[`Un indicador para evaluar el nivel crítico es:`,[`Ubicar los personajes del relato`,`Reconstruir el proceso de comprensión`,`Predecir los finales de la narración`,`Inferir el propósito del autor`,`Establecer relaciones entre textos`],1],
+[`El número de niveles de comprensión lectora, de procesamiento textual y de dificultades es, respectivamente:`,[`4, 5 y 6`,`5, 4 y 6`,`5, 6 y 4`,`3, 4 y 5`,`6, 5 y 4`],1],
+[`Los indicadores de evaluación para los niveles literal, inferencial y crítico son, respectivamente:`,[`8, 4 y 7`,`7, 8 y 4`,`4, 8 y 7`,`4, 7 y 8`,`8, 7 y 4`],2],
+[`El tercer nivel de comprensión lectora es el nivel:`,[`Literal`,`Crítico`,`Inferencial`,`Apreciativo`,`Reordenado`],2],
+[`A diferencia del nivel literal, el nivel inferencial trabaja con información:`,[`Explícita`,`No explícita`,`Memorizada`,`Localizada`,`Recordada`],1],
+[`Los procesamientos léxico y referencial se relacionan, respectivamente, con:`,[`Propósitos y modelo mental`,`Fonemas y estructuras frasales`,`Ideas importantes y propósitos`,`Fonemas y modelo mental`,`Estructuras y modelo mental`],3],
+[`El constructivismo y el plan de objetivos corresponden, respectivamente, a las actividades:`,[`Constructiva y estratégica`,`Estratégica y constructiva`,`Interactiva y estratégica`,`Constructiva e interactiva`,`Estratégica e interactiva`],0]
+]
+};
+
+const app = document.getElementById('app');
+const L = ['a','b','c','d','e'];
+let estado = {};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function barajar(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function inicio(){
+  app.innerHTML = `<h2 style="text-align:center">Elige un tema para practicar</h2>
+  <div class="grid">${TEMAS.map((t,i)=>`
+    <button class="tema c${i}" onclick="verTema(${t.n})"><small>Tema ${t.n}</small><strong>${esc(t.t)}</strong></button>`).join('')}
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function verTema(n){
+  const t = TEMAS.find(x=>x.n===n), i = TEMAS.indexOf(t);
+  const hayBanco = !!BANCO[n];
+  const hayUnir = !!UNIR[n];
+  app.innerHTML = `<button class="volver" onclick="inicio()">← Volver a los temas</button>
+  <div class="caja c${i}">
+    <small style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.7">Tema ${t.n}</small>
+    <h2>${esc(t.t)}</h2>
+    <p class="nota" style="margin:0">¿Qué quieres practicar?</p>
+  </div>
+  <div class="opciones">
+    <button class="accion c2 ${hayUnir?'':'pronto'}" ${hayUnir?`onclick="menuUnir(${n})"`:'disabled'}>
+      <strong>Ejercicios para unir conceptos</strong>
+      Relaciona cada concepto con su definición.
+      <br><span class="etiqueta">${hayUnir?UNIR[n].length+' grupos de ejercicios':'Próximamente'}</span>
+    </button>
+    <button class="accion c1 ${hayBanco?'':'pronto'}" ${hayBanco?`onclick="configurar(${n})"`:'disabled'}>
+      <strong>Cuestionario / Simulacro</strong>
+      Preguntas de opción múltiple estilo examen.
+      ${hayBanco?`<br><span class="etiqueta">${BANCO[n].length} preguntas</span>`:`<br><span class="etiqueta">Próximamente</span>`}
+    </button>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function configurar(n){
+  const total = BANCO[n].length;
+  estado = {n, cant: Math.min(20,total)};
+  const opts = [10,20,50,total].filter((v,i,a)=>v<=total && a.indexOf(v)===i);
+  app.innerHTML = `<button class="volver" onclick="verTema(${n})">← Volver</button>
+  <div class="caja c1">
+    <h2>Simulacro · Tema ${n}: ${esc(TEMAS.find(x=>x.n===n).t)}</h2>
+    <p class="nota">Elige cuántas preguntas quieres responder. Se mezclan al azar cada vez, así que puedes repetir el simulacro las veces que quieras.</p>
+    <div class="chips" id="chips">${opts.map(v=>`<button class="chip ${v===estado.cant?'sel':''}" onclick="elegirCant(${v},this)">${v===total?'Todas ('+total+')':v+' preguntas'}</button>`).join('')}</div>
+    <div class="fila"><button class="btn verde" onclick="empezar()">Empezar simulacro</button></div>
+  </div>`;
+}
+function elegirCant(v,el){
+  estado.cant=v;
+  document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function empezar(){
+  const base = BANCO[estado.n].map((q,i)=>({q:q[0],o:q[1],c:q[2],num:i+1}));
+  estado.lista = barajar(base).slice(0,estado.cant);
+  estado.i = 0; estado.aciertos = 0; estado.fallos = []; estado.resp = false;
+  pregunta();
+}
+
+function pregunta(){
+  const p = estado.lista[estado.i], tot = estado.lista.length;
+  estado.resp = false;
+  app.innerHTML = `<div class="caja">
+    <div class="meta"><span>Pregunta <b>${estado.i+1}</b> de ${tot}</span><span>Aciertos: <b id="ac">${estado.aciertos}</b></span></div>
+    <div class="barra"><div style="width:${(estado.i/tot)*100}%"></div></div>
+    <p class="pregunta">${esc(p.q)}</p>
+    <div id="ops">${p.o.map((t,k)=>`<button class="op" onclick="responder(${k})"><b>${L[k]})</b> ${esc(t)}</button>`).join('')}</div>
+    <div class="retro" id="retro"></div>
+    <div class="fila">
+      <button class="btn" id="sig" style="display:none" onclick="siguiente()">${estado.i+1===tot?'Ver resultado':'Siguiente →'}</button>
+      <button class="btn sec" onclick="if(confirm('¿Salir del simulacro? Se perderá tu avance.'))verTema(${estado.n})">Salir</button>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function responder(k){
+  if(estado.resp) return;
+  estado.resp = true;
+  const p = estado.lista[estado.i];
+  const btns = document.querySelectorAll('#ops .op');
+  btns.forEach((b,idx)=>{
+    b.disabled = true;
+    if(idx===p.c) b.classList.add('ok');
+  });
+  const retro = document.getElementById('retro');
+  if(k===p.c){
+    estado.aciertos++;
+    retro.textContent = '¡Correcto!';
+  } else {
+    btns[k].classList.add('mal');
+    estado.fallos.push({p, k});
+    retro.textContent = 'Incorrecto. La respuesta correcta es la ' + L[p.c] + ').';
+  }
+  document.getElementById('ac').textContent = estado.aciertos;
+  document.getElementById('sig').style.display = '';
+}
+
+function siguiente(){
+  estado.i++;
+  if(estado.i>=estado.lista.length) resultado(); else pregunta();
+}
+
+function resultado(){
+  const tot = estado.lista.length, pct = Math.round(estado.aciertos/tot*100);
+  const msg = pct>=90?'¡Excelente trabajo!':pct>=70?'¡Muy bien, sigue así!':pct>=51?'Vas por buen camino, repasa los errores.':'Con más práctica lo vas a lograr. ¡No te rindas!';
+  app.innerHTML = `<div class="caja c1" style="text-align:center">
+    <h2>Resultado</h2>
+    <p class="puntaje">${estado.aciertos} / ${tot}</p>
+    <p style="margin:0 0 6px">${pct}% de aciertos</p>
+    <p style="font-weight:600;margin:0">${msg}</p>
+    <div class="fila" style="justify-content:center">
+      <button class="btn verde" onclick="empezar()">Repetir simulacro</button>
+      <button class="btn" onclick="configurar(${estado.n})">Cambiar cantidad</button>
+      <button class="btn sec" onclick="verTema(${estado.n})">Volver al tema</button>
+    </div>
+  </div>
+  ${estado.fallos.length?`<h2 style="margin-top:22px">Para repasar (${estado.fallos.length})</h2>`+estado.fallos.map(f=>`
+    <div class="rev"><b>${esc(f.p.q)}</b><br>
+    <span class="tu">Tu respuesta: ${L[f.k]}) ${esc(f.p.o[f.k])}</span><br>
+    <span class="corr">Correcta: ${L[f.p.c]}) ${esc(f.p.o[f.p.c])}</span></div>`).join(''):`<p style="text-align:center;margin-top:18px">¡No tuviste ningún error!</p>`}`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- Ejercicios para unir conceptos ---------- */
+/* Formato: grupos con pares [concepto, definición] */
+const UNIR = {
+7: [
+ {t:`Definición y extensión`, p:[
+  [`Párrafo`,`Unidad conceptual media de sentido completo: oraciones coherentemente articuladas en función de un objeto y tema`],
+  [`Posición del párrafo`,`Intermedia entre el enunciado (la oración) y el texto`],
+  [`Extensión normal`,`3 a 5 oraciones`],
+  [`Párrafos de 1 o 2 oraciones`,`Excepcionales; dan lugar a párrafos fragmentados`],
+  [`Párrafos de 6 o más oraciones`,`Excepcionales; su uso continuo dificulta la lectura`],
+  [`Límite recomendado`,`No exceder las 200 palabras`]
+ ]},
+ {t:`Estructura y oración principal`, p:[
+  [`Estructura formal`,`Oraciones unidas entre sí por elementos cohesivos y signos de puntuación`],
+  [`Estructura semántica`,`Idea central (oración principal) e ideas secundarias que la desarrollan`],
+  [`Microtexto`,`El párrafo tiene una pequeña introducción, desarrollo y conclusión`],
+  [`Oración principal`,`También llamada idea central o temática; se expresa por una oración directriz`],
+  [`Ubicación de la oración principal`,`Al principio, al medio o al final del párrafo`],
+  [`Autonomía de la oración principal`,`Posee autonomía propia; no depende de otras oraciones`],
+  [`Oraciones secundarias`,`Amplían o comentan la principal; carecen de autonomía propia`]
+ ]},
+ {t:`Formas de oraciones secundarias`, p:[
+  [`Introductoria`,`Ubicada al comienzo; presenta el tema de manera muy general`],
+  [`Repetitiva`,`Reproduce el contenido de la principal con términos total o parcialmente diferentes`],
+  [`Opositiva`,`Plantea una idea opuesta a la principal para resaltarla; suele ir con conjunciones adversativas`],
+  [`Ejemplificativa`,`Apoya a la principal mediante el ejemplo`],
+  [`Comparativa`,`Relaciona la idea central con un caso conocido; va de lo más conocido a lo menos conocido`],
+  [`Justificativa`,`Fundamenta o argumenta lo dicho en la oración principal`]
+ ]},
+ {t:`Cualidades y coherencia`, p:[
+  [`Unidad o cohesión`,`Determina si el párrafo está bien o mal redactado`],
+  [`Párrafo con más de una idea central`,`Es un párrafo criticable`],
+  [`Coherencia`,`Relación lógica interna entre los enunciados u oraciones`],
+  [`Importancia de la coherencia`,`El enlace lógico de las ideas facilita la interpretación del pensamiento`],
+  [`Recursos para lograr la coherencia`,`Signos de puntuación y conectores o enlaces`],
+  [`Función de los conectores`,`Organizar y entrelazar para dar cohesión al párrafo y al texto`],
+  [`Naturaleza de los conectores`,`Conjunciones o locuciones conjuntivas; enlazan elementos de un mismo nivel (coordinantes)`]
+ ]},
+ {t:`Tipos de conectores`, p:[
+  [`De avance`,`Las ideas siguen una misma dirección (y, además, también, asimismo)`],
+  [`De énfasis`,`Indican significado especial (es más, más aún, en efecto, en realidad)`],
+  [`De repetición o reformulación`,`Reiteran una idea ya expresada (es decir, o sea, esto es)`],
+  [`De ejemplificación`,`Indican casos concretos (por ejemplo, así, para ilustrar)`],
+  [`De conclusión`,`Cierran una idea (finalmente, en conclusión, por tanto, en resumen)`],
+  [`De retroceso o de oposición`,`Cambian la dirección de las ideas (pero, sin embargo, no obstante, en cambio)`],
+  [`De causa y efecto`,`Establecen relación causal (porque, ya que, puesto que, por eso)`]
+ ]},
+ {t:`Párrafos funcionales`, p:[
+  [`Párrafos funcionales`,`No llevan idea temática, pero coadyuvan a su desarrollo`],
+  [`De introducción o encabezamiento`,`Inician el desarrollo de un tema; pueden ser de resumen o para captar la atención`],
+  [`De enlace o transición`,`Sirven de nexo o puente; pasan de un tema a otro`],
+  [`Prospectivos`,`Anuncian nueva información`],
+  [`Retrospectivos`,`Unen la información que ya se ha presentado`],
+  [`De conclusión`,`Dan al texto un final lógico; dejan buen recuerdo y sentido de plenitud`],
+  [`Tipos de conclusión`,`De resumen, de propósito, con efecto e interrogante`]
+ ]},
+ {t:`Informativos: punto de vista lógico`, p:[
+  [`Clasificación del párrafo`,`Funcionales, informativos y, según su composición, por su aspecto`],
+  [`Deductivo`,`Idea principal al inicio; parte de una generalización hacia casos específicos`],
+  [`Inductivo`,`Idea principal al final; se inicia con ideas secundarias`],
+  [`Cronológico`,`Relata la sucesión temporal de un evento`],
+  [`Comparación y contraste`,`Indica semejanzas y diferencias entre dos o más objetos, ideas o personas`],
+  [`Causa/efecto`,`Presenta un acontecimiento seguido por las razones que lo causaron`]
+ ]},
+ {t:`Enumeración, secuencia y solución`, p:[
+  [`Enumeración`,`Listado de informaciones relacionadas: lista de propiedades y frase organizadora`],
+  [`Frase organizadora`,`Puede aparecer antes o después de la lista`],
+  [`Frase/recuento`,`Dice cuántos elementos siguen o preceden`],
+  [`Frase/síntesis`,`Anticipa los contenidos de la lista, presentando cada elemento en forma breve`],
+  [`Frase/encuadramiento`,`Permite intuir que seguirá una lista, pero no da un número ni revisa cada elemento`],
+  [`Secuencia`,`Caso particular de la enumeración; los elementos se ordenan según un criterio explícito`],
+  [`Enunciado/solución`,`Plantea y luego resuelve un problema; tiene dos partes`]
+ ]},
+ {t:`Informativos: punto de vista propositivo`, p:[
+  [`Párrafos informativos`,`Desarrollan el contenido a través de ejemplos y argumentos`],
+  [`Expositivo`,`Expresa una idea, un problema o un fenómeno`],
+  [`Argumentativo`,`Sobre una tesis explícita, la reafirma con ejemplos o argumentaciones`],
+  [`Descriptivo`,`Busca crear una imagen en el lector, dibujando con palabras`],
+  [`Narrativo`,`Cuenta o relata un suceso; el escritor puede estar dentro o fuera de él`],
+  [`Composición del párrafo`,`Cómo lucen o se muestran los párrafos`]
+ ]},
+ {t:`Composición del párrafo`, p:[
+  [`Normal u ordinario`,`Primera línea con sangría y última más corta; es el más utilizado`],
+  [`En bloque`,`Todas las líneas completas, sin sangría, justificado en ambos márgenes`],
+  [`Alemán o moderno`,`Líneas completas excepto la última (más corta); sin sangría`],
+  [`Español`,`Líneas completas menos la última, que va centrada; poemas y dedicatorias`],
+  [`Francés`,`Primera línea completa y las restantes con sangría; diccionarios y listados`],
+  [`Asimétrico`,`Líneas dispuestas de forma arbitraria, con distintas longitudes y sangrías`]
+ ]}
+],
+8: [
+ {t:`Definición y propiedades del texto`, p:[
+  [`Texto (lingüística)`,`Unidad lingüística comunicativa fundamental, producto de la actividad verbal humana, de carácter social`],
+  [`Características del texto`,`Cierre semántico y comunicativo, y coherencia profunda y superficial`],
+  [`Reglas que estructuran el texto`,`Dos conjuntos: las del nivel textual y las del sistema de la lengua`],
+  [`Lotman (1979)`,`El texto es cualquier comunicación realizada en un determinado sistema de signos`],
+  [`Adecuación`,`Propiedad (nivel extratextual) por la que el texto se adapta a la situación comunicativa y al contexto`],
+  [`Coherencia`,`Propiedad (nivel textual) que da la información de manera explícita y ordenada, con razonamiento lógico`],
+  [`Cohesión`,`Cualidad que pone de manifiesto la unión o relación entre las ideas, enunciados y párrafos`]
+ ]},
+ {t:`Adecuación: factores`, p:[
+  [`Emisor y receptor`,`La conveniencia depende de ellos y de la relación entre ambos`],
+  [`Tipo de texto y de escrito`,`El lenguaje se adecua al tipo de texto`],
+  [`Intención`,`Influye en el tono y el registro de las ideas`],
+  [`Tema`,`Condiciona el escrito; exige cuidado con la ironía y el humor`],
+  [`Economía de información`,`Dar solo la que se supone que desconoce el receptor`],
+  [`Preguntas de la adecuación`,`¿Quién produce el texto? ¿Con qué intención? ¿A quién se dirige? ¿En qué situación se encuentran ambos?`]
+ ]},
+ {t:`Coherencia y estructura del texto`, p:[
+  [`Unidad`,`Permite que todos los elementos se relacionen para conseguir un significado global`],
+  [`Falta de coherencia`,`Puede deberse a inexactitudes (generales, culturales, históricas, geográficas) e incongruencias`],
+  [`Entendimiento entre escritor y lector`,`Es mayor cuantos más conocimientos comparten`],
+  [`Preguntas de la coherencia`,`¿Cuál es el contenido global? ¿De qué ideas trata? ¿Qué relación existe entre ellas? ¿A qué tipo de texto pertenece?`],
+  [`Estructura analizante`,`Método deductivo: inicia con una tesis que se desarrolla a lo largo del texto`],
+  [`Estructura sintetizante`,`Método inductivo: la idea principal se halla al final, como conclusión`],
+  [`Textos con estructura establecida`,`Por ejemplo, la noticia periodística y la carta comercial`]
+ ]},
+ {t:`Reglas de presentación y revisión de la coherencia`, p:[
+  [`Regla de repetición`,`El tema se retoma a lo largo del texto con sinónimos, campos conceptuales, etc.`],
+  [`Regla de progresión temática`,`Todo texto debe desarrollarse aportando nueva información`],
+  [`Regla de no contradicción`,`Los enunciados no deben contradecirse`],
+  [`Regla de relación`,`Los temas deben tener relación con el mundo imaginario o real que se plantea`],
+  [`Defectos típicos de la estructura`,`Falta de orden, repetición innecesaria y mezcla de ideas`],
+  [`Revisión de la coherencia`,`Se considera la idea principal, la relación entre párrafos y las contradicciones`]
+ ]},
+ {t:`Cohesión y organización del texto`, p:[
+  [`Cohesionar organizando`,`Facilitan la organización de los elementos del texto`],
+  [`Cohesionar relacionando`,`Facilitan la referencia a elementos del texto mediante la repetición`],
+  [`Elementos de organización`,`La puntuación del párrafo y la frase, y los marcadores del discurso`],
+  [`Marcadores del discurso`,`Nexos organizadores del texto`],
+  [`Unión entre las frases`,`Engancha el inicio de la frase con el final de la anterior o con la idea global anterior`],
+  [`Uso reiterativo de enlaces`,`Produce efectos negativos`]
+ ]},
+ {t:`Estructuradores de la información`, p:[
+  [`Estructuradores de la información`,`Comentadores, ordenadores y digresores`],
+  [`Comentadores`,`pues, bien, pues bien, así las cosas`],
+  [`Ordenadores de apertura`,`en primer lugar, primeramente, por una parte, por un lado`],
+  [`Ordenadores de continuidad`,`en segundo lugar, por otra parte, así mismo, igualmente, después, luego`],
+  [`Ordenadores de cierre`,`por último, en fin, finalmente, en último lugar`],
+  [`Digresores`,`por cierto, a propósito, a todo esto, dicho sea de paso`]
+ ]},
+ {t:`Conectores y reformuladores`, p:[
+  [`Conectores aditivos (mismo tipo)`,`incluso, es más`],
+  [`Conectores aditivos (no del mismo tipo)`,`además, encima, a parte, por añadidura`],
+  [`Conectores consecutivos`,`así pues, por tanto, por consiguiente, de ahí, en consecuencia`],
+  [`Conectores contraargumentativos`,`en cambio, por el contrario, sin embargo, no obstante, con todo, ahora bien`],
+  [`Reformuladores explicativos`,`o sea, es decir, esto es, a saber, en otras palabras`],
+  [`Reformuladores rectificativos`,`mejor dicho, más bien`],
+  [`Reformuladores de distanciamiento`,`en cualquier caso, en todo caso, de todas formas`],
+  [`Reformuladores recapitulativos`,`en suma, en conclusión, en resumen, en síntesis`]
+ ]},
+ {t:`Operadores discursivos y repetición`, p:[
+  [`Operadores de refuerzo argumentativo`,`en realidad, en el fondo, de hecho, en efecto`],
+  [`Operadores de concreción`,`por ejemplo, en especial, en concreto`],
+  [`Operador de formulación`,`bueno`],
+  [`Marcadores de control o contacto`,`hombre, mujer, oiga, mira, oye`],
+  [`Repetición a nivel fónico`,`Repetición de sonidos; se utilizan las rimas`],
+  [`Repetición de estructuras`,`Reiteración de la misma construcción morfológica o sintáctica`],
+  [`Repetición de significados`,`Referencias al mismo objeto, idea, hecho o persona con sinónimos, pronombres, hipónimos, hiperónimos o antónimos`]
+ ]},
+ {t:`Texto narrativo`, p:[
+  [`Tipos de textos según su estructura interna`,`Narrativo, descriptivo, dialogado, expositivo y argumentativo`],
+  [`Texto narrativo`,`Relata acontecimientos que les suceden a diversos personajes en un lugar y tiempo determinados`],
+  [`Elementos del texto narrativo`,`Cinco: narrador, tiempo, espacio, personajes y trama`],
+  [`Narrador omnisciente`,`Todo lo sabe; conoce pensamientos, sentimientos, intenciones y planes`],
+  [`Narrador observador`,`Solo cuenta lo que puede observar, como una cámara de cine`],
+  [`Narrador protagonista`,`Narra en 1.ª persona; se da en un texto autobiográfico, real o ficticio`],
+  [`Narrador personaje secundario`,`Es un testigo que ha asistido a los hechos`],
+  [`Flash-back`,`El autor empieza en medio, desde el final o va retrocediendo en el tiempo`]
+ ]},
+ {t:`Estructura y lenguaje de la narración`, p:[
+  [`Espacio`,`El lugar donde ocurren los hechos`],
+  [`Personajes`,`Participan en los hechos; se conocen por sus descripciones, acciones y conversaciones`],
+  [`Trama o acción`,`Conjunto de hechos narrados`],
+  [`Introducción narrativa`,`Se plantea la situación inicial y se presenta a los personajes`],
+  [`Nudo narrativo`,`Se desarrollan los acontecimientos y aparece un conflicto que altera la situación inicial`],
+  [`Desenlace`,`Se encuentra una solución al conflicto`],
+  [`Lenguaje de la narración`,`Verbos de acción, pasados (perfecto simple e imperfecto), sintaxis compleja, deícticos y conectores temporales`]
+ ]},
+ {t:`Texto descriptivo`, p:[
+  [`Texto descriptivo`,`Representación verbal real de un objeto, persona, paisaje o emoción en un momento determinado`],
+  [`Fotografía o pintura verbal`,`Imagen exacta de la realidad que busca obtener el lector en el texto descriptivo`],
+  [`Textos atemporales`,`Lo descrito se detiene un instante como un todo estático`],
+  [`Descripción técnica u objetiva`,`El autor no manifiesta sentimientos; lenguaje frío; se usa en documentales científicos`],
+  [`Descripción literaria o subjetiva`,`Prima la subjetividad del autor; usa comparaciones y metáforas`],
+  [`Topografía`,`Descripción de un lugar`],
+  [`Prosopografía`,`Descripción física de una persona: cara, cuerpo, vestimenta`],
+  [`Etopeya`,`Descripción del carácter de una persona: aptitudes, actitudes, hábitos, personalidad`]
+ ]},
+ {t:`Lenguaje de la descripción y el diálogo`, p:[
+  [`Descripción de un objeto`,`Considera material, color, tamaño, forma y uso`],
+  [`Lenguaje de la descripción`,`Pretérito imperfecto y presente en tercera persona; abundan sustantivos, adjetivos y verbos ser y estar`],
+  [`Texto dialogado`,`Conversación entre dos o más personas que expresan ideas, opiniones y sentimientos`],
+  [`Interlocutores`,`Personajes que intervienen en el diálogo`],
+  [`Acotaciones`,`Explicaciones del narrador para situar el marco del diálogo`],
+  [`Contexto del diálogo`,`Situación en que se encuentran los hablantes`],
+  [`Lenguaje del diálogo`,`Frases cortas, apelaciones directas, muletillas y puntuación importante para la entonación`],
+  [`Códigos no verbales`,`Gestos y miradas presentes en los textos orales`]
+ ]},
+ {t:`Texto expositivo`, p:[
+  [`Texto expositivo`,`Transmite información mediante una lectura objetiva de los datos; también se llama explicativo`],
+  [`Ejemplos de textos expositivos`,`Enciclopedias, revistas científicas, recetas, instrucciones de uso y libros de texto`],
+  [`Estructura del texto expositivo`,`Presentación, desarrollo y conclusión`],
+  [`Exposición clara`,`Con un lenguaje sencillo`],
+  [`Exposición ordenada`,`Con una exposición lógica`],
+  [`Exposición objetiva`,`El emisor no aporta su opinión sobre el tema`]
+ ]},
+ {t:`Párrafos del texto expositivo`, p:[
+  [`Párrafo de introducción`,`Párrafo de apertura: presenta el problema, plantea la tesis, contextualiza y atrae el interés del lector`],
+  [`Párrafo de desarrollo`,`Parte más extensa; desarrolla el motivo por el cual fue escrito el texto`],
+  [`Párrafo de conclusión`,`Resume el sentido general, redondea el texto y deja un buen recuerdo`],
+  [`Introducción en forma de síntesis`,`Resume el tema o la tesis; puede hacer el desarrollo previsible y reiterativo`],
+  [`Introducción en forma de anécdota`,`Historia que atrae e implica al lector y le pone en antecedentes`],
+  [`Introducción en forma de cita`,`Muy eficaz para atraer al lector; puede ser desde un refrán hasta un poema`],
+  [`Introducción con frases interrogativas`,`Plantean el problema que desarrollará el texto`],
+  [`Introducción en forma de analogía`,`Compara el tema con otra situación semejante para explicarlo y atraer la atención`]
+ ]},
+ {t:`Conclusión y lenguaje de la exposición`, p:[
+  [`Conclusión en forma de síntesis`,`Resumen de las ideas esenciales`],
+  [`Conclusión en forma de anécdota`,`Recupera lo esencial del texto mediante elementos narrativos`],
+  [`Conclusión en forma de cita`,`Es posible siempre que tenga relación con el tema`],
+  [`Conclusión con frase interrogativa`,`Plantea cuestiones no resueltas, dejando los problemas abiertos`],
+  [`Conclusión en forma de analogía`,`Compara el tema con una situación semejante para reforzar las ideas`],
+  [`Persona y tiempo de la exposición`,`Segunda o tercera persona del singular o primera del plural; presente del indicativo`],
+  [`Lenguaje de la exposición`,`Léxico específico, lenguaje claro y neutro, sin recursos literarios; definiciones objetivas y ejemplos`]
+ ]},
+ {t:`Texto argumentativo`, p:[
+  [`Texto argumentativo`,`Destinado a convencer de una tesis a un interlocutor mediante argumentos`],
+  [`Tesis`,`La idea que el emisor quiere que el receptor acepte`],
+  [`Argumentos`,`Datos, opiniones y pruebas que apoyan las ideas del emisor`],
+  [`Función del lenguaje argumentativo`,`Predomina la función apelativa`],
+  [`Introducción argumentativa`,`Se presenta la tesis y se enuncia brevemente el tema que será argumentado`],
+  [`Argumentación`,`Base fundamental del texto; ocupa la mayor parte; puede ser monologada o dialogada`],
+  [`Conclusión argumentativa`,`Sintetiza lo expuesto, resaltando los argumentos más convincentes`],
+  [`Dónde está presente`,`En los discursos políticos, la publicidad y el debate`]
+ ]},
+ {t:`Tipos de argumentos y lenguaje argumentativo`, p:[
+  [`Argumento de comparación`,`Compara el punto de vista que se desea imponer con otro hecho de similar naturaleza`],
+  [`Argumento de autoridad`,`Se apoya en el prestigio de alguien que es autoridad en el tema`],
+  [`Argumento de ejemplos`,`Casos concretos de cualquier índole: anécdotas, metáforas, frases famosas`],
+  [`Argumento de probabilidades`,`De carácter científico, fundamentado en datos estadísticos de fuentes fidedignas`],
+  [`Verbos y adjetivos argumentativos`,`Predominan los verbos de pensamiento (creo, opino) y abundan los adjetivos valorativos`],
+  [`Modalidades oracionales argumentativas`,`Enunciativa, interrogativa, exhortativa, dubitativa y desiderativa`],
+  [`Marcadores discursivos argumentativos`,`Evidencian el punto de vista del emisor (ciertamente, por supuesto, en mi opinión)`]
+ ]}
+],
+9: [
+ {t:`Definición y elementos`, p:[
+  [`Comprensión lectora`,`Proceso constructivo y de interacción entre un lector (expectativas y conocimientos previos) y un texto (estructura y contenidos)`],
+  [`El lector`,`Aporta sus capacidades, conocimientos y estrategias a la lectura`],
+  [`El texto`,`Cualquier estímulo que pueda ser leído`],
+  [`Actividad de comprensión`,`Tiene tres componentes: propósitos del lector, procesos mentales y consecuencias`],
+  [`Leer`,`Es más que decodificar palabras y encadenar sus significados`]
+ ]},
+ {t:`Actividades de la lectura comprensiva`, p:[
+  [`Actividad constructiva`,`El buen lector no copia ni retiene con exactitud; construye una representación fiel y personal`],
+  [`Constructivismo`,`El lector va asimilando, construyendo y modificando sus esquemas mentales`],
+  [`Actividad interactiva`,`Interacción activa entre el lector, el texto y el contexto`],
+  [`Contexto`,`La situación, el tipo de sociedad y las circunstancias en que se realiza la lectura`],
+  [`Actividad estratégica`,`El buen lector se plantea objetivos y un plan, por lo menos implícito`],
+  [`Estrategias de lectura`,`Ayudan al lector a alcanzar sus objetivos de lectura`]
+ ]},
+ {t:`Niveles de procesamiento textual`, p:[
+  [`Procesamiento léxico`,`El más cercano a la entrada sensorial; identificación de palabras, sonidos y fonemas`],
+  [`Diccionario mental o léxico`,`Lugar donde se almacena el significado de las palabras`],
+  [`Procesamiento sintáctico`,`Identifica las relaciones estructurales entre las palabras; básico para el significado de la frase`],
+  [`Procesamiento semántico-pragmático`,`Relaciones de significado e importancia entre ideas; propósitos e intenciones del autor`],
+  [`Procesamiento referencial`,`Se elabora un modelo mental`],
+  [`Conocimientos del lector`,`Influyen en el procesamiento textual`]
+ ]},
+ {t:`Niveles de comprensión lectora`, p:[
+  [`Comprensión literal`,`Primer nivel: el lector usa sus capacidades de reconocer y recordar`],
+  [`Reorganización de la información`,`Segundo nivel: nueva ordenación de las ideas mediante clasificación y síntesis`],
+  [`Comprensión inferencial`,`Tercer nivel: el lector une al texto su experiencia personal y formula conjeturas e hipótesis`],
+  [`Lectura crítica`,`Cuarto nivel: juicios sobre la realidad, la fantasía y los valores`],
+  [`Apreciación lectora`,`Quinto nivel: impacto psicológico y estético del texto en el lector`],
+  [`Los dos primeros niveles`,`Permiten la comprensión global y la obtención de información concreta`]
+ ]},
+ {t:`Reorganización y comprensión global`, p:[
+  [`Clasificaciones`,`Categorizar personas, objetos y lugares`],
+  [`Bosquejos`,`Reproducir de manera esquemática el texto`],
+  [`Resúmenes`,`Condensar el texto`],
+  [`Síntesis`,`Refundir diversas ideas y hechos`],
+  [`Comprensión global`,`El lector extrae la esencia del texto como conjunto`],
+  [`Localización de la información`,`Se realiza a partir del propio texto y de la información explícita`]
+ ]},
+ {t:`Inferencial, crítica y apreciación`, p:[
+  [`Inferencia de ideas principales`,`Por ejemplo, inducir un significado o una enseñanza moral`],
+  [`Inferencia de ideas secundarias`,`Determinar el orden si no aparecen ordenadas`],
+  [`Base de la comprensión inferencial`,`Depende del conocimiento sobre el mundo que tiene el lector`],
+  [`El lector en la lectura crítica`,`Evalúa las afirmaciones del texto contrastándolas con su propio conocimiento del mundo`],
+  [`Características textuales apreciadas`,`Ironía, humor y doble sentido`],
+  [`Estilo`,`Características que configuran la base de la obra del autor; parte esencial de la apreciación lectora`],
+  [`Reflexión sobre la forma del texto`,`Requiere distanciamiento del lector para una consideración objetiva`]
+ ]},
+ {t:`Dificultades y datos clave`, p:[
+  [`Elementos de la comprensión lectora`,`3: lector, texto y actividad de comprensión`],
+  [`Actividades de la lectura comprensiva`,`3: constructiva, interactiva y estratégica`],
+  [`Niveles de procesamiento textual`,`4: léxico, sintáctico, semántico-pragmático y referencial`],
+  [`Niveles de comprensión lectora`,`5: literal, reorganización, inferencial, crítica y apreciación`],
+  [`Juicios de la lectura crítica`,`3: realidad, fantasía y valores`],
+  [`Dificultades de la comprensión`,`6: decodificación, vocabulario, conocimientos previos, memoria por saturación, estrategias y fluidez del habla`]
+ ]},
+ {t:`Evaluación de los niveles`, p:[
+  [`Práctica habitual de evaluación`,`Presentar un texto con un cuestionario; no siempre asegura la comprensión`],
+  [`Evaluación del nivel literal`,`Identificación de información explícita; solo se necesita cotejar la pregunta con el texto`],
+  [`Evaluación del nivel inferencial`,`Obtiene información nueva a partir de datos explícitos; explica ambigüedades, doble sentido e ironías`],
+  [`Evaluación del nivel crítico`,`El estudiante enjuicia y valora el texto en sus aspectos formales o en su contenido`],
+  [`Procesos cognitivos del nivel literal`,`Elementales: identificación y niveles básicos de discriminación`],
+  [`Procesos cognitivos del nivel inferencial`,`Organización, discriminación, interpretación, síntesis y abstracción`],
+  [`Procesos cognitivos del nivel crítico`,`Análisis y síntesis, enjuiciamiento y valoración`],
+  [`Metacognición`,`Forma parte del nivel crítico, donde se desarrolla el aprendizaje autónomo`]
+ ]}
+]
+};
+
+const PAL = ['#e58aa3','#6cbf96','#7aa7d6','#a58ad9','#e8a06a','#c4b94a','#5fbac2','#d98ac9'];
+const colorOf = i => PAL[i % PAL.length];
+let ej = null;
+
+function menuUnir(n){
+  ej = null;
+  const sets = UNIR[n];
+  app.innerHTML = `<button class="volver" onclick="verTema(${n})">← Volver</button>
+  <div class="caja c2">
+    <h2>Unir conceptos · Tema ${n}</h2>
+    <p class="nota" style="margin:0">Elige un grupo. Toca un concepto y luego su definición para unirlos con una línea.</p>
+  </div>
+  <div class="opciones">
+    ${sets.map((s,i)=>`<button class="accion c${i%6}" onclick="iniciarUnir(${n},${i})"><strong>${esc(s.t)}</strong><span class="etiqueta">${s.p.length} pares</span></button>`).join('')}
+    <button class="accion c5" onclick="iniciarUnir(${n},-1)"><strong>Mezcla aleatoria</strong>Pares de todos los grupos<br><span class="etiqueta">8 pares</span></button>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+function iniciarUnir(n,i){
+  let pares, titulo;
+  if(i>=0){ pares = UNIR[n][i].p; titulo = UNIR[n][i].t; }
+  else { pares = barajar(UNIR[n].flatMap(s=>s.p)).slice(0,8); titulo = 'Mezcla aleatoria'; }
+  ej = {n, i, t:titulo, pares, order:barajar(pares.map((_,k)=>k)), links:{}, sel:null, res:null};
+  renderUnir();
+}
+
+function renderUnir(){
+  app.innerHTML = `<button class="volver" onclick="menuUnir(${ej.n})">← Volver a los grupos</button>
+  <div class="caja c2">
+    <h2 style="margin:0 0 4px">${esc(ej.t)}</h2>
+    <p class="nota" style="margin:0">Toca un concepto y luego su definición. Toca una unión para deshacerla.</p>
+  </div>
+  <div class="uni" id="uni">
+    <svg id="lineas" aria-hidden="true"></svg>
+    <div class="col" id="colL">${ej.pares.map((p,i)=>`<button class="it izq" onclick="clicL(${i})">${esc(p[0])}</button>`).join('')}</div>
+    <div class="col" id="colR">${ej.order.map((k,j)=>`<button class="it der" onclick="clicR(${j})">${esc(ej.pares[k][1])}</button>`).join('')}</div>
+  </div>
+  <p class="retro" id="resU"></p>
+  <div class="fila">
+    <button class="btn verde" onclick="comprobarUnir()">Comprobar</button>
+    <button class="btn" onclick="iniciarUnir(${ej.n},${ej.i})">Reiniciar</button>
+  </div>`;
+  window.scrollTo(0,0);
+  pintarUnir();
+  setTimeout(dibujarLineas,60);
+}
+
+function duenoDe(j){ for(const k in ej.links){ if(ej.links[k]===j) return +k; } return undefined; }
+
+function quitarUnion(i){ delete ej.links[i]; if(ej.res) delete ej.res[i]; }
+
+function clicL(i){
+  if(ej.res && ej.res[i]===true) return;
+  if(i in ej.links){ quitarUnion(i); ej.sel = i; }
+  else ej.sel = (ej.sel===i) ? null : i;
+  pintarUnir();
+}
+
+function clicR(j){
+  const dueno = duenoDe(j);
+  if(dueno!==undefined && ej.res && ej.res[dueno]===true) return;
+  if(ej.sel!==null){
+    if(dueno!==undefined) quitarUnion(dueno);
+    ej.links[ej.sel] = j;
+    if(ej.res) delete ej.res[ej.sel];
+    ej.sel = null;
+  } else if(dueno!==undefined){
+    quitarUnion(dueno);
+  }
+  pintarUnir();
+}
+
+function pintarUnir(){
+  const Ls = document.querySelectorAll('#colL .it'), Rs = document.querySelectorAll('#colR .it');
+  const estilo = (el, i, extraSel)=>{
+    el.classList.remove('sel','ok','mal');
+    el.style.background=''; el.style.borderColor=''; el.style.borderStyle='';
+    if(extraSel) el.classList.add('sel');
+    if(i!==undefined){
+      if(ej.res && i in ej.res){ el.classList.add(ej.res[i]?'ok':'mal'); }
+      else { const c = colorOf(i); el.style.background = c+'33'; el.style.borderColor = c; el.style.borderStyle = 'solid'; }
+    }
+  };
+  Ls.forEach((el,i)=>estilo(el, (i in ej.links)?i:undefined, ej.sel===i));
+  Rs.forEach((el,j)=>estilo(el, duenoDe(j), false));
+  const r = document.getElementById('resU'); if(r && !ej.res) r.textContent='';
+  dibujarLineas();
+}
+
+function dibujarLineas(){
+  const cont = document.getElementById('uni'), svg = document.getElementById('lineas');
+  if(!cont || !svg || !ej) return;
+  const cr = cont.getBoundingClientRect();
+  const Ls = document.querySelectorAll('#colL .it'), Rs = document.querySelectorAll('#colR .it');
+  let h = '';
+  for(const k in ej.links){
+    const i = +k, j = ej.links[k];
+    if(!Ls[i] || !Rs[j]) continue;
+    const a = Ls[i].getBoundingClientRect(), b = Rs[j].getBoundingClientRect();
+    const x1 = a.right-cr.left, y1 = a.top+a.height/2-cr.top;
+    const x2 = b.left-cr.left, y2 = b.top+b.height/2-cr.top;
+    const mx = (x1+x2)/2;
+    let col = colorOf(i), extra = '';
+    if(ej.res && i in ej.res){ col = ej.res[i]?'#2f8f62':'#c0486a'; if(!ej.res[i]) extra=' stroke-dasharray="6 5"'; }
+    h += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"${extra}/>`+
+         `<circle cx="${x1}" cy="${y1}" r="4.5" fill="${col}"/><circle cx="${x2}" cy="${y2}" r="4.5" fill="${col}"/>`;
+  }
+  svg.innerHTML = h;
+}
+
+function comprobarUnir(){
+  const r = document.getElementById('resU'), total = ej.pares.length;
+  if(Object.keys(ej.links).length < total){
+    r.textContent = 'Une todos los conceptos antes de comprobar.';
+    return;
+  }
+  ej.res = {};
+  let ok = 0;
+  for(let i=0;i<total;i++){
+    const bien = ej.order[ej.links[i]] === i;
+    ej.res[i] = bien; if(bien) ok++;
+  }
+  ej.sel = null;
+  pintarUnir();
+  r.textContent = ok===total
+    ? `Aciertos: ${ok} de ${total}. ¡Perfecto!`
+    : `Aciertos: ${ok} de ${total}. Corrige las uniones en rojo y vuelve a comprobar.`;
+}
+
+window.addEventListener('resize',()=>{ if(ej && document.getElementById('uni')) dibujarLineas(); });
+
+/* ---------- Nombre, sobre y carta ---------- */
+let perfil = null;
+function leerPerfil(){try{return JSON.parse(localStorage.getItem('perfil_umsa_lenguaje'));}catch(e){return null;}}
+function guardarPerfil(p){try{localStorage.setItem('perfil_umsa_lenguaje',JSON.stringify(p));}catch(e){}}
+function capitalizar(s){return s.trim().replace(/\s+/g,' ').split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
+
+function arranque(){
+  perfil = leerPerfil();
+  if(perfil && perfil.n && perfil.a) sobre(); else pedirNombre();
+}
+
+function pedirNombre(){
+  app.innerHTML = `<form class="caja gate" id="formNombre" autocomplete="off">
+    <h2>Antes de empezar</h2>
+    <p style="margin:0">Escribe tu nombre y tu apellido</p>
+    <input id="inNombre" type="text" placeholder="Nombre" maxlength="40" value="${perfil?esc(perfil.n):''}" required>
+    <input id="inApellido" type="text" placeholder="Apellido" maxlength="40" value="${perfil?esc(perfil.a):''}" required>
+    <p class="error" id="errNombre"></p>
+    <div class="fila"><button class="btn verde" type="submit">Continuar</button></div>
+  </form>`;
+  document.getElementById('formNombre').addEventListener('submit',function(e){
+    e.preventDefault();
+    const n = capitalizar(document.getElementById('inNombre').value);
+    const a = capitalizar(document.getElementById('inApellido').value);
+    if(!n || !a){document.getElementById('errNombre').textContent='Por favor completa tu nombre y tu apellido.';return;}
+    perfil = {n,a};
+    guardarPerfil(perfil);
+    sobre();
+  });
+  window.scrollTo(0,0);
+}
+
+function sobre(){
+  app.innerHTML = `<p style="margin:18px 0 0">Tienes una carta. Toca el sobre para abrirlo.</p>
+  <div class="sobre-wrap">
+    <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir sobre" onclick="abrirSobre()" onkeydown="if(event.key==='Enter'||event.key===' ')abrirSobre()">
+      <div class="s-fondo"></div>
+      <div class="s-papel"></div>
+      <div class="s-frente"><i class="s-izq"></i><i class="s-der"></i><i class="s-bajo"></i></div>
+      <div class="s-estampilla"></div>
+      <div class="s-solapa"></div>
+      <div class="s-sello"><div class="s-sello-anillo"></div><span>${esc(perfil.n.charAt(0))}</span></div>
+      <div class="nom">${esc(perfil.n)} ${esc(perfil.a)}</div>
+    </div>
+  </div>
+  <button class="cambiar" onclick="pedirNombre()">No soy yo, cambiar nombre</button>`;
+  window.scrollTo(0,0);
+}
+
+function abrirSobre(){
+  const s = document.getElementById('sobre');
+  if(!s || s.classList.contains('abierto')) return;
+  s.classList.add('abierto');
+  setTimeout(carta, 1750);
+}
+
+function carta(){
+  app.innerHTML = `<article class="caja carta">
+    <p class="saludo">Mi querid@ ${esc(perfil.n)}:</p>
+    <p>Este material ha sido preparado con mucho amor, dedicación y la ilusión de acompañarte en este camino hacia tus metas.</p>
+    <p>Quiero que sepas que este proceso también lo vivo contigo. Comparto tus alegrías, tus nervios, tus dudas y esa ansiedad que a veces aparece cuando deseamos tanto alcanzar algo. Tus logros serán también mi felicidad y tus dificultades serán un motivo más para buscar la manera de ayudarte a seguir adelante.</p>
+    <p>Me comprometo a dar lo mejor de mí y espero que tú también lo hagas. Porque el esfuerzo debe ser mutuo. Yo estaré aquí para guiarte y acompañarte, pero serán tu constancia, voluntad y perseverancia las que te permitan alcanzar tus sueños.</p>
+    <p>Recuerda que nada en este mundo, por bueno o extraordinario que sea, tendrá verdadero valor si no tienes el carácter para aprovecharlo, defenderlo y luchar por conseguirlo. Los conocimientos pueden abrirte muchas puertas, pero es tu carácter el que te permitirá seguir adelante cuando las cosas se pongan difíciles.</p>
+    <p>Confío profundamente en lo que eres capaz de lograr, incluso en esos días en los que tú mismo puedas dudarlo. No espero que nunca te equivoques, sino que aprendas, te levantes y no dejes de intentarlo.</p>
+    <p>Espero de corazón que este material sea un aporte valioso para tu preparación, que te ayude a fortalecer tus conocimientos y te dé un poco más de seguridad en este camino. Recuerda que detrás de cada pregunta o actividad también hay alguien que cree en ti y desea verte cumplir tus metas.</p>
+    <p class="cierre">Con mucho cariño,<br>— Kate</p>
+    <div class="fila"><button class="btn verde" onclick="inicio()">Ir a los temas</button></div>
+  </article>`;
+  window.scrollTo(0,0);
+}
+
+arranque();
+</script>
+</body>
+</html>
